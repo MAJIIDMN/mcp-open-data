@@ -1,0 +1,108 @@
+"""Record the upstream responses that tests and the offline eval replay.
+
+Runs every scenario below plus every plan step in evals/tasks.yaml against the live APIs and
+stores the responses in tests/fixtures/. Large catalogues are trimmed to a few hundred entries so
+the repository stays small.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import anyio
+import httpx2
+import yaml
+from mcp import Client
+
+from mcpkit.config import load_config
+from mcpkit.fixtures import RecordingTransport
+from mcpkit.server import build_server
+
+ROOT = Path(__file__).resolve().parent.parent
+FIXTURES = ROOT / "tests" / "fixtures"
+TASKS = ROOT / "evals" / "tasks.yaml"
+
+SCENARIOS: list[tuple[str, dict]] = [
+    ("wb_search_indicators", {"query": "gdp per capita"}),
+    ("wb_list_countries", {}),
+    (
+        "wb_get_indicator_data",
+        {"indicator_id": "SP.POP.TOTL", "countries": ["IDN", "DEU"], "start_year": 2021, "end_year": 2023},
+    ),
+    ("wb_get_indicator_data", {"indicator_id": "NY.GDP.PCAP.CD", "countries": ["IDN"]}),
+    ("wb_get_indicator_data", {"indicator_id": "NOT.REAL", "countries": ["IDN"]}),
+    (
+        "wb_get_indicator_data",
+        {
+            "indicator_id": "SI.POV.GINI",
+            "countries": ["DEU", "IDN"],
+            "start_year": 2023,
+            "end_year": 2025,
+            "include_missing": True,
+        },
+    ),
+    (
+        "wb_compare_countries",
+        {"indicator_id": "NY.GDP.PCAP.CD", "countries": ["IDN", "VNM", "THA"], "year": 2020},
+    ),
+    ("wb_compare_countries", {"indicator_id": "SI.POV.GINI", "countries": ["IDN", "DEU", "BRA"]}),
+]
+
+KEEP_WORDS = (
+    "gdp",
+    "population",
+    "life expectancy",
+    "co2",
+    "internet",
+    "inflation",
+    "unemployment",
+    "electricity",
+    "gini",
+    "literacy",
+    "poverty",
+    "mortality",
+    "forest",
+    "exports",
+)
+
+
+def trim(request: httpx2.Request, body: bytes) -> bytes:
+    if request.url.path.endswith("/indicator") and "source" in request.url.path:
+        meta, rows = json.loads(body)
+        rows = [r for r in rows if any(w in r["name"].lower() for w in KEEP_WORDS)][:300]
+        for r in rows:
+            r["sourceNote"] = r.get("sourceNote", "")[:400]
+        meta.update(total=len(rows), pages=1)
+        return json.dumps([meta, rows]).encode()
+    return body
+
+
+def scenarios() -> list[tuple[str, dict]]:
+    steps = list(SCENARIOS)
+    if TASKS.exists():
+        for task in yaml.safe_load(TASKS.read_text()) or []:
+            steps += [(s["tool"], s.get("args", {})) for s in task.get("plan", [])]
+    return steps
+
+
+async def main() -> int:
+    if FIXTURES.exists():
+        shutil.rmtree(FIXTURES)
+    config = load_config(ROOT / "configs" / "default.yaml")
+    config.http.cache = False
+    recorder = RecordingTransport(httpx2.AsyncHTTPTransport(), FIXTURES, trim)
+    server, _ = build_server(config, transport=recorder)
+    async with Client(server) as client:
+        for tool, args in scenarios():
+            result = await client.call_tool(tool, args)
+            status = "error" if result.is_error else "ok"
+            print(f"{status:5} {tool} {json.dumps(args)}")
+    print(f"Saved {len(set(recorder.saved))} responses to {FIXTURES.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(anyio.run(main))

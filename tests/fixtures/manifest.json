@@ -1,0 +1,42 @@
+{
+  "GET https://api.worldbank.org/v2/country/DEU;IDN/indicator/SI.POV.GINI?date=2023%3A2025&format=json&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_DEU_IDN_indicator_SI_POV_GINI_777f8d1ba96a.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/IDN/indicator/NOT.REAL?format=json&mrv=5&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_IDN_indicator_NOT_REAL_c6a593f134a7.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/IDN/indicator/NY.GDP.PCAP.CD?format=json&mrv=5&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_IDN_indicator_NY_GDP_PCAP_CD_d2c5499e7a98.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/IDN;DEU/indicator/SP.POP.TOTL?date=2021%3A2023&format=json&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_IDN_DEU_indicator_SP_POP_TOTL_4778f96dc61c.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/IDN;DEU;BRA/indicator/SI.POV.GINI?format=json&mrnev=1&page=1&per_page=1000": {
+    "file": "i_worldbank_org_v2_country_IDN_DEU_BRA_indicator_SI_POV_GINI_e8ecfa01ccac.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/IDN;VNM;THA/indicator/NY.GDP.PCAP.CD?date=2020%3A2020&format=json&page=1&per_page=1000": {
+    "file": "orldbank_org_v2_country_IDN_VNM_THA_indicator_NY_GDP_PCAP_CD_bdbcd1f31560.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country?format=json&page=1&per_page=400": {
+    "file": "api_worldbank_org_v2_country_f1425ddc7588.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/source/2/indicator?format=json&page=1&per_page=20000": {
+    "file": "api_worldbank_org_v2_source_2_indicator_cd74b37c9681.json",
+    "status": 200,
+    "content_type": "application/json"
+  }
+}

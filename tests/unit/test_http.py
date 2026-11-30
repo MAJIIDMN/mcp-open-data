@@ -98,3 +98,17 @@ async def test_fixture_transport_roundtrip(tmp_path):
         httpx2.Request("GET", f"https://{HOST}/y")
     )
     assert missing.status_code == 599 and b"make data" in missing.content
+
+
+async def test_recording_transport_saves_trimmed_body(tmp_path):
+    from mcpkit.fixtures import RecordingTransport
+
+    inner = httpx2.MockTransport(lambda r: httpx2.Response(200, json={"big": list(range(5))}))
+    recorder = RecordingTransport(inner, tmp_path, trim=lambda req, body: b'{"big": []}')
+    async with httpx2.AsyncClient(transport=recorder) as c:
+        live = (await c.get(f"https://{HOST}/v2/x?a=1")).json()
+    assert live == {"big": [0, 1, 2, 3, 4]}
+    replay = await FixtureTransport(tmp_path).handle_async_request(
+        httpx2.Request("GET", f"https://{HOST}/v2/x?a=1")
+    )
+    assert json.loads(replay.content) == {"big": []}

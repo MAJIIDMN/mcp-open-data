@@ -1,0 +1,4 @@
+# Recorded responses only: used by tests, CI and `make eval`. Refresh with `make data`.
+extends: default.yaml
+http:
+  fixtures_dir: tests/fixtures
