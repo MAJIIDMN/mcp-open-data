@@ -1,3 +1,272 @@
-# mcp-open-data
+# 📊 mcp-open-data: an MCP server for open data
 
-MCP server for World Bank and Eurostat open data. Work in progress.
+<!-- mcp-name: io.github.majiidmn/mcp-open-data -->
+
+[![CI](https://github.com/MAJIIDMN/mcp-open-data/actions/workflows/ci.yml/badge.svg)](https://github.com/MAJIIDMN/mcp-open-data/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+> Give Claude, Cursor or any MCP client direct access to World Bank and Eurostat data: search
+> indicators, fetch values by country, and compare countries in one call.
+
+The repository also ships `mcpkit`, the generic half: an HTTP client with caching, retries and
+rate limits, response shaping for small tool outputs, an MCP server builder driven by YAML, and an
+eval harness that runs agents against the server. Other agent projects reuse it
+([docs/REUSE.md](docs/REUSE.md)).
+
+## Demo
+
+TBD: a recording of Claude Desktop answering a comparison question with these tools.
+
+## Problem
+
+Models answer questions like "which grew faster in 2019, Brazil or India?" from memory, with no
+source and often with the wrong year. The data is public, but the APIs are awkward for a model:
+the World Bank has no search endpoint and reports bad input as HTTP 200, Eurostat answers in
+JSON-stat and returns an empty dataset when a filter matches nothing, and raw responses run to
+thousands of tokens. This server wraps both APIs in seven tools that return small, typed results
+with the license attached, and error messages that tell the model what to call next.
+
+## Install
+
+Not on PyPI yet. Run it from the repository with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from git+https://github.com/MAJIIDMN/mcp-open-data mcp-open-data
+```
+
+**Claude Code:**
+
+```bash
+claude mcp add open-data -- uvx --from git+https://github.com/MAJIIDMN/mcp-open-data mcp-open-data
+```
+
+**Claude Desktop** (`claude_desktop_config.json`; fully quit and reopen the app afterwards. If it
+cannot find `uvx`, use the absolute path from `which uvx`):
+
+```json
+{
+  "mcpServers": {
+    "open-data": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/MAJIIDMN/mcp-open-data", "mcp-open-data"]
+    }
+  }
+}
+```
+
+**Streamable HTTP** on `http://127.0.0.1:8000/mcp`, locally or in Docker:
+
+```bash
+uvx --from git+https://github.com/MAJIIDMN/mcp-open-data mcp-open-data --transport http
+docker compose up --build
+```
+
+## Tools
+
+| Tool | Description |
+|---|---|
+| `wb_search_indicators` | Find World Bank indicator ids by keyword; `response_format="detailed"` adds definitions |
+| `wb_get_indicator_data` | Yearly values of one indicator for up to 20 countries, by year range or latest N years |
+| `wb_list_countries` | ISO3 codes, region and income level, filtered by region, income group or name |
+| `wb_compare_countries` | Rank countries on one indicator, for a given year or each country's latest value |
+| `eurostat_search_datasets` | Find Eurostat dataset codes by keyword |
+| `eurostat_describe_dataset` | Dimensions of a dataset and their codes, for building filters |
+| `eurostat_get_data` | Observations filtered by dimension codes, with labels and status flags |
+
+All tools are read-only. Lists are paged (`page.next_offset`) and every result is capped at about
+6,000 estimated tokens, with a note when it was cut. The server also exposes the resource template
+`worldbank://indicator/{indicator_id}` and two prompts, `compare_countries` and `indicator_trend`.
+
+## Example
+
+A call and its result (recorded World Bank data, trimmed):
+
+```json
+{"tool": "wb_compare_countries",
+ "arguments": {"indicator_id": "NY.GDP.PCAP.CD", "countries": ["IDN", "VNM", "THA"], "year": 2020}}
+```
+
+```json
+{
+  "indicator_name": "GDP per capita (current US$)",
+  "rows": [
+    {"rank": 1, "country_iso3": "THA", "country": "Thailand", "year": 2020, "value": 6983.03412836245},
+    {"rank": 2, "country_iso3": "IDN", "country": "Indonesia", "year": 2020, "value": 3853.70288774146},
+    {"rank": 3, "country_iso3": "VNM", "country": "Viet Nam", "year": 2020, "value": 3534.03953482647}
+  ],
+  "countries_without_data": [],
+  "license": "CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses#cc-by)"
+}
+```
+
+A bad argument comes back as an error the model can act on:
+
+```text
+Unknown country codes: XYZ. Use ISO3 (IDN) or ISO2 (ID) codes; wb_list_countries lists them.
+```
+
+## Results
+
+The guideline's main metric is how often an agent answers analytical questions correctly with
+these tools. That number needs a model, and this project uses no paid APIs, so it is **TBD** until
+a run with a local model (see [Evaluation](#evaluation)).
+
+What is measured now is the baseline: a scripted agent that replays a fixed plan of tool calls for
+each of the 12 tasks in [`evals/tasks.yaml`](evals/tasks.yaml), on recorded responses. It checks
+that the tools return the right answers and how large their outputs are; it does not test whether
+a model picks the right tool.
+
+| Agent | Tasks | Success rate | Tool calls per task | Tool error rate | Output tokens per call (est.) |
+|---|---|---|---|---|---|
+| Scripted baseline (recorded data) | 12 | 100.0% | 1.08 | 0.0% | 326.5 |
+| Local model via `openai_compat` | 12 | TBD | TBD | TBD | TBD |
+
+Mean output tokens per call by tool, from the same run: `wb_search_indicators` 587.5,
+`eurostat_search_datasets` 722.0, `wb_compare_countries` 200.7, `wb_get_indicator_data` 270.3,
+`wb_list_countries` 190.0, `eurostat_get_data` 277.0. Latency in this run measures replay from
+disk, not the upstream APIs, so it is not reported as a result.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C[MCP client] -->|stdio / Streamable HTTP| S[mcpkit.server]
+  S --> T[Toolsets: wb_* / eurostat_*]
+  T --> P[Providers]
+  P --> H[mcpkit.http: allowlist, rate limit, retries, SQLite cache]
+  H --> U[(World Bank / Eurostat APIs)]
+  P --> X[mcpkit.search: BM25 catalogue index]
+  T --> SH[mcpkit.shape: pages, token budget]
+```
+
+- **Server** (`mcpkit.server`): builds an `MCPServer` from the toolsets listed in the config.
+- **Toolsets** (`mcp_open_data.toolsets`): the tools, resources and prompts for one source.
+- **Providers** (`mcp_open_data.providers`): build URLs, parse responses, and turn upstream errors
+  into actionable messages.
+- **HTTP client** (`mcpkit.http`): host allowlist, 5 requests/s per host, retries on 429/5xx with
+  backoff, catalogues cached for 7 days and data for 1 day.
+- **Search** (`mcpkit.search`): ranks the World Bank and Eurostat catalogues locally, since neither
+  API has full-text search.
+- **Shaping** (`mcpkit.shape`): paging and the per-call token budget.
+
+Design decisions and the request path are in [docs/architecture.md](docs/architecture.md).
+
+## Quickstart (development)
+
+Requires Python 3.11+ and uv; Docker and Node.js are optional.
+
+```bash
+git clone https://github.com/MAJIIDMN/mcp-open-data && cd mcp-open-data
+cp .env.example .env
+make setup        # uv sync with dev tools and the llm extra
+make lint test    # offline: replays tests/fixtures
+make eval         # scripted agent on evals/tasks.yaml, writes runs/<stamp>_scripted/
+make tools        # list tools, resources and prompts
+make inspect      # MCP Inspector against the stdio server (needs Node.js)
+```
+
+`make test` output:
+
+```text
+78 passed in 4.50s
+```
+
+## Configuration
+
+| File or variable | Purpose |
+|---|---|
+| `configs/default.yaml` | Toolsets, server instructions, output token budget |
+| `configs/offline.yaml` | Extends the default and replays `tests/fixtures` instead of calling the APIs |
+| `MCPKIT_CACHE_DIR` | HTTP cache location (default: the user cache dir) |
+| `MCPKIT_LLM_BASE_URL`, `MCPKIT_LLM_MODEL` | Local OpenAI-compatible endpoint for the `openai_compat` agent |
+
+`uvx mcp-open-data` uses the packaged copy of `configs/default.yaml`; pass `--config` to override
+it. Toolsets, agents and checkers are chosen by name in YAML (`{impl: worldbank}`), and `plugins:`
+imports project modules that register more of them.
+
+## Data
+
+| Source | Key | License |
+|---|---|---|
+| [World Bank Indicators API v2](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) | none | CC BY 4.0 for most series ([terms](https://datacatalog.worldbank.org/public-licenses)) |
+| [Eurostat dissemination API](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api) | none | Free reuse with acknowledgement ([copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice)) |
+
+Every data result includes `license` and `attribution`. Recorded responses for tests live in
+`tests/fixtures/` (about 700 KB, catalogues trimmed); `make data` re-records them from the live
+APIs. See [data/README.md](data/README.md).
+
+## Evaluation
+
+| Metric | Definition |
+|---|---|
+| Task success rate | Tasks whose final answer passes the task's checker (`exact`, `numeric` with relative tolerance, or `set`) |
+| Tool calls per task | Mean number of tool calls, failed ones included |
+| Tool error rate | Calls that returned `isError: true` divided by all calls |
+| Task latency p50 / p95 | Wall-clock time per task |
+| Output tokens per call | Characters of tool output divided by 4, overall and per tool |
+
+```bash
+make eval                                     # scripted baseline, offline
+uv run mcpkit eval -c configs/default.yaml -t evals/tasks.yaml \
+  --agent openai_compat --model qwen3:4b      # local model via Ollama, live APIs
+```
+
+Each run writes `summary.md`, `summary.json` and `results.jsonl` (one line per task with every
+call) under `runs/`. `--min-success 0.9` makes the command exit 1 below that rate, for CI gates.
+Expected answers in `evals/tasks.yaml` were read from the recorded API responses.
+
+## Repo structure
+
+```text
+src/mcpkit/            generic: registry, config, http, shape, search, jsonstat, server, agents, evals, cli
+src/mcp_open_data/     World Bank and Eurostat providers and toolsets, packaged config, mcp-open-data CLI
+configs/               default.yaml (live), offline.yaml (replay)
+evals/tasks.yaml       12 tasks with plans for the scripted agent
+scripts/               record_fixtures.py (make data)
+tests/                 unit/, integration/, fixtures/ (recorded responses)
+docs/                  architecture, reuse guide, adding a data source
+```
+
+## Development
+
+```bash
+uv run pre-commit install
+make format lint test eval
+```
+
+To add a data source, copy `src/mcp_open_data/toolsets/_template.py` and follow
+[docs/adding-a-provider.md](docs/adding-a-provider.md). Contribution rules are in
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Limitations
+
+- No real-model results yet; the scripted baseline cannot show tool-selection mistakes.
+- Search is keyword-based (BM25), so synonyms the catalogue does not use are missed. For example,
+  "co2 emissions" ranks a firm-level indicator (`IC.FRM.CO2.ZS`) above total emissions.
+- `eurostat_describe_dataset` reads codes from the latest period only, and very large Eurostat
+  selections are refused with a request to add filters.
+- HTTP mode has no authentication. It is meant for localhost; do not expose it publicly.
+- Upstream text (indicator names and notes) is cleaned and length-capped, but it is still
+  third-party content that a client should treat as data, not instructions.
+- Rate limits of both APIs are undocumented; the client stays at 5 requests/s per host.
+
+## Roadmap
+
+- [x] Tools tested in-process, over stdio and HTTP, and with the MCP Inspector CLI (2.17.0)
+- [ ] Tried in Claude Desktop
+- [x] Seven tools, caching, retries, actionable errors, tests, documentation
+- [x] Streamable HTTP transport and Docker image
+- [ ] Eval with a local model through `openai_compat`, then 30 to 50 tasks
+- [ ] Compare granular and coarse tool designs on success rate
+- [ ] Publish to PyPI and list in the MCP Registry
+- [ ] OAuth for remote mode; demo video
+
+## Related projects
+
+- `agents/data-analyst-agent` will use this server as its open-data tool.
+
+## License
+
+MIT for the code. Data returned by the tools stays under the source's terms: CC BY 4.0 for most
+World Bank series and Eurostat's reuse policy, both requiring attribution.
