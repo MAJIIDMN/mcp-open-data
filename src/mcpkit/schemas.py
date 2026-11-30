@@ -52,3 +52,4 @@ class TaskResult(BaseModel):
     latency_ms: float
     output_tokens: int
     error: str | None = None
+    trace: list[ToolCallRecord] = Field(default_factory=list, exclude=True)

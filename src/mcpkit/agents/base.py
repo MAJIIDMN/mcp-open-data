@@ -51,9 +51,13 @@ _STEP_REF = re.compile(r"^\$(\d+)\.(.+)$")
 
 
 def resolve_path(data: Any, path: str) -> Any:
-    """Follow a dotted path ('rows.0.country_iso3') through dicts and lists."""
+    """Follow a dotted path ('rows.0.country_iso3', 'rows.*.iso3') through dicts and lists."""
     current = data
-    for part in path.split("."):
+    parts = path.split(".")
+    for i, part in enumerate(parts):
+        if part == "*":
+            rest = ".".join(parts[i + 1 :])
+            return [resolve_path(item, rest) if rest else item for item in current]
         if isinstance(current, list):
             current = current[int(part)]
         elif isinstance(current, dict):

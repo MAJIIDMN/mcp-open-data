@@ -1,6 +1,6 @@
 """Record the upstream responses that tests and the offline eval replay.
 
-Runs every scenario below plus every plan step in evals/tasks.yaml against the live APIs and
+Runs every scenario below plus the scripted plan of every task in evals/tasks.yaml against the live APIs and
 stores the responses in tests/fixtures/. Large catalogues are trimmed to a few hundred entries so
 the repository stays small.
 """
@@ -14,10 +14,12 @@ from pathlib import Path
 
 import anyio
 import httpx2
-import yaml
 from mcp import Client
 
+from mcpkit.agents.base import ToolSession
+from mcpkit.agents.scripted import ScriptedAgent
 from mcpkit.config import load_config
+from mcpkit.evals.harness import load_tasks
 from mcpkit.fixtures import RecordingTransport
 from mcpkit.server import build_server
 
@@ -87,9 +89,9 @@ KEEP_WORDS = (
 def trim(request: httpx2.Request, body: bytes) -> bytes:
     if request.url.path.endswith("/indicator") and "source" in request.url.path:
         meta, rows = json.loads(body)
-        rows = [r for r in rows if any(w in r["name"].lower() for w in KEEP_WORDS)][:300]
+        rows = [r for r in rows if any(w in r["name"].lower() for w in KEEP_WORDS)]
         for r in rows:
-            r["sourceNote"] = r.get("sourceNote", "")[:400]
+            r["sourceNote"] = r.get("sourceNote", "")[:200]
         meta.update(total=len(rows), pages=1)
         return json.dumps([meta, rows]).encode()
     if request.url.path.endswith("/catalogue/toc/txt"):
@@ -102,14 +104,6 @@ def trim(request: httpx2.Request, body: bytes) -> bytes:
     return body
 
 
-def scenarios() -> list[tuple[str, dict]]:
-    steps = list(SCENARIOS)
-    if TASKS.exists():
-        for task in yaml.safe_load(TASKS.read_text()) or []:
-            steps += [(s["tool"], s.get("args", {})) for s in task.get("plan", [])]
-    return steps
-
-
 async def main() -> int:
     config = load_config(ROOT / "configs" / "default.yaml")
     if FIXTURES.exists():
@@ -118,10 +112,16 @@ async def main() -> int:
     recorder = RecordingTransport(httpx2.AsyncHTTPTransport(), FIXTURES, trim)
     server, _ = build_server(config, transport=recorder)
     async with Client(server) as client:
-        for tool, args in scenarios():
+        for tool, args in SCENARIOS:
             result = await client.call_tool(tool, args)
             status = "error" if result.is_error else "ok"
             print(f"{status:5} {tool} {json.dumps(args)}")
+        agent = ScriptedAgent()
+        for task in load_tasks(TASKS):
+            trajectory = await agent.run(task, ToolSession(client))
+            print(
+                f"{'error' if trajectory.error else 'ok':5} task {task.id}: {trajectory.answer!r} {trajectory.error or ''}"
+            )
         for uri in RESOURCES:
             await client.read_resource(uri)
             print(f"ok    read {uri}")

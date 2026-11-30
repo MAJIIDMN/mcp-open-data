@@ -1,0 +1,112 @@
+# Historical questions with stable answers. `plan` and `answer_path` are used only by the
+# scripted agent; an LLM agent sees just `question`. Expected values were read from the
+# recorded upstream responses in tests/fixtures (refresh with `make data`).
+
+- id: wb-gdppc-sea-2020
+  question: Which of Indonesia, Vietnam and Thailand had the highest GDP per capita (current US$) in 2020? Answer with the ISO3 code.
+  expected: THA
+  checker: {impl: exact, also: [Thailand]}
+  plan:
+    - {tool: wb_compare_countries, args: {indicator_id: NY.GDP.PCAP.CD, countries: [IDN, VNM, THA], year: 2020}}
+  answer_path: rows.0.country_iso3
+  tags: [worldbank, compare]
+
+- id: wb-population-idn-2023
+  question: What was the total population of Indonesia in 2023?
+  expected: 281190067
+  checker: {impl: numeric, rel_tol: 0.001}
+  plan:
+    - {tool: wb_get_indicator_data, args: {indicator_id: SP.POP.TOTL, countries: [IDN], start_year: 2023, end_year: 2023}}
+  answer_path: rows.0.value
+  tags: [worldbank, lookup]
+
+- id: wb-search-life-expectancy
+  question: What is the World Bank indicator id for life expectancy at birth, total (years)?
+  expected: SP.DYN.LE00.IN
+  checker: {impl: exact}
+  plan:
+    - {tool: wb_search_indicators, args: {query: life expectancy at birth total}}
+  answer_path: indicators.0.id
+  tags: [worldbank, search]
+
+- id: wb-life-expectancy-jpn-usa-2022
+  question: In 2022, did Japan or the United States have the higher life expectancy at birth? Answer with the ISO3 code.
+  expected: JPN
+  checker: {impl: exact, also: [Japan]}
+  plan:
+    - {tool: wb_compare_countries, args: {indicator_id: SP.DYN.LE00.IN, countries: [JPN, USA], year: 2022}}
+  answer_path: rows.0.country_iso3
+  tags: [worldbank, compare]
+
+- id: wb-unemployment-zaf-2019
+  question: What was South Africa's unemployment rate (% of total labor force, modeled ILO estimate) in 2019?
+  expected: 28.468
+  checker: {impl: numeric, rel_tol: 0.01}
+  plan:
+    - {tool: wb_get_indicator_data, args: {indicator_id: SL.UEM.TOTL.ZS, countries: [ZAF], start_year: 2019, end_year: 2019}}
+  answer_path: rows.0.value
+  tags: [worldbank, lookup]
+
+- id: wb-gdp-growth-bric-2019
+  question: Among Brazil, India and China, which had the fastest real GDP growth in 2019? Answer with the ISO3 code.
+  expected: CHN
+  checker: {impl: exact, also: [China]}
+  plan:
+    - {tool: wb_search_indicators, args: {query: gdp growth annual}}
+    - {tool: wb_compare_countries, args: {indicator_id: $0.indicators.0.id, countries: [BRA, IND, CHN], year: 2019}}
+  answer_path: rows.0.country_iso3
+  tags: [worldbank, search, compare, multi-step]
+
+- id: wb-gini-bra-latest
+  question: What is Brazil's most recent Gini index value?
+  expected: 50.3
+  checker: {impl: numeric, rel_tol: 0.001}
+  plan:
+    - {tool: wb_get_indicator_data, args: {indicator_id: SI.POV.GINI, countries: [BRA], most_recent: 10}}
+  answer_path: rows.-1.value
+  tags: [worldbank, lookup]
+
+- id: wb-south-asia-countries
+  question: List the ISO3 codes of all countries the World Bank places in the South Asia region.
+  expected: [BGD, BTN, IND, LKA, MDV, NPL]
+  checker: {impl: set}
+  plan:
+    - {tool: wb_list_countries, args: {region: SAS}}
+  answer_path: countries.*.iso3
+  tags: [worldbank, countries]
+
+- id: wb-income-level-idn
+  question: Which World Bank income group is Indonesia in?
+  expected: Upper middle income
+  checker: {impl: exact}
+  plan:
+    - {tool: wb_list_countries, args: {name: Indonesia}}
+  answer_path: countries.0.income_level
+  tags: [worldbank, countries]
+
+- id: es-search-gdp-per-capita
+  question: What is the Eurostat dataset code for GDP and main components per capita (annual data)?
+  expected: nama_10_pc
+  checker: {impl: exact}
+  plan:
+    - {tool: eurostat_search_datasets, args: {query: gdp main components per capita annual}}
+  answer_path: datasets.0.code
+  tags: [eurostat, search]
+
+- id: es-gdppc-de-2023
+  question: According to Eurostat, what was Germany's GDP per capita in current euros in 2023?
+  expected: 51090
+  checker: {impl: numeric, rel_tol: 0.001}
+  plan:
+    - {tool: eurostat_get_data, args: {code: nama_10_pc, filters: {geo: [DE], unit: [CP_EUR_HAB], na_item: [B1GQ]}, since: "2023", until: "2023"}}
+  answer_path: rows.0.value
+  tags: [eurostat, lookup]
+
+- id: es-unemployment-es-2022
+  question: According to Eurostat, what was Spain's unemployment rate (ages 15-74, % of active population) in 2022?
+  expected: 13.0
+  checker: {impl: numeric, rel_tol: 0.01}
+  plan:
+    - {tool: eurostat_get_data, args: {code: une_rt_a, filters: {geo: [ES], age: [Y15-74], sex: [T], unit: [PC_ACT]}, since: "2022", until: "2022"}}
+  answer_path: rows.0.value
+  tags: [eurostat, lookup]

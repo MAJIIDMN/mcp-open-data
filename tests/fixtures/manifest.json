@@ -1,4 +1,14 @@
 {
+  "GET https://api.worldbank.org/v2/country/BRA/indicator/SI.POV.GINI?format=json&mrv=10&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_BRA_indicator_SI_POV_GINI_70c61d305fcc.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/BRA;IND;CHN/indicator/NY.GDP.MKTP.KD.ZG?date=2019%3A2019&format=json&page=1&per_page=1000": {
+    "file": "dbank_org_v2_country_BRA_IND_CHN_indicator_NY_GDP_MKTP_KD_ZG_d760695970ff.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
   "GET https://api.worldbank.org/v2/country/DEU;IDN/indicator/SI.POV.GINI?date=2023%3A2025&format=json&page=1&per_page=1000": {
     "file": "api_worldbank_org_v2_country_DEU_IDN_indicator_SI_POV_GINI_777f8d1ba96a.json",
     "status": 200,
@@ -14,6 +24,11 @@
     "status": 200,
     "content_type": "application/json"
   },
+  "GET https://api.worldbank.org/v2/country/IDN/indicator/SP.POP.TOTL?date=2023%3A2023&format=json&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_IDN_indicator_SP_POP_TOTL_e3dafd0afcf6.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
   "GET https://api.worldbank.org/v2/country/IDN;DEU/indicator/SP.POP.TOTL?date=2021%3A2023&format=json&page=1&per_page=1000": {
     "file": "api_worldbank_org_v2_country_IDN_DEU_indicator_SP_POP_TOTL_4778f96dc61c.json",
     "status": 200,
@@ -26,6 +41,16 @@
   },
   "GET https://api.worldbank.org/v2/country/IDN;VNM;THA/indicator/NY.GDP.PCAP.CD?date=2020%3A2020&format=json&page=1&per_page=1000": {
     "file": "orldbank_org_v2_country_IDN_VNM_THA_indicator_NY_GDP_PCAP_CD_bdbcd1f31560.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/JPN;USA/indicator/SP.DYN.LE00.IN?date=2022%3A2022&format=json&page=1&per_page=1000": {
+    "file": "pi_worldbank_org_v2_country_JPN_USA_indicator_SP_DYN_LE00_IN_cf48fe9906d9.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://api.worldbank.org/v2/country/ZAF/indicator/SL.UEM.TOTL.ZS?date=2019%3A2019&format=json&page=1&per_page=1000": {
+    "file": "api_worldbank_org_v2_country_ZAF_indicator_SL_UEM_TOTL_ZS_1d74130a0fcf.json",
     "status": 200,
     "content_type": "application/json"
   },
@@ -59,6 +84,11 @@
     "status": 200,
     "content_type": "application/json"
   },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&geo=DE&lang=EN&na_item=B1GQ&sinceTimePeriod=2023&unit=CP_EUR_HAB&untilTimePeriod=2023": {
+    "file": "eu_eurostat_api_dissemination_statistics_1_0_data_nama_10_pc_26961696b931.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
   "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&geo=ZZ&lang=EN&lastTimePeriod=1": {
     "file": "eu_eurostat_api_dissemination_statistics_1_0_data_nama_10_pc_a44fdea9fe0f.json",
     "status": 200,
@@ -72,6 +102,11 @@
   "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/notadataset?format=JSON&geo=DE&lang=EN": {
     "file": "u_eurostat_api_dissemination_statistics_1_0_data_notadataset_26ac67a70ff2.json",
     "status": 404,
+    "content_type": "application/json"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?age=Y15-74&format=JSON&geo=ES&lang=EN&sex=T&sinceTimePeriod=2022&unit=PC_ACT&untilTimePeriod=2022": {
+    "file": "a_eu_eurostat_api_dissemination_statistics_1_0_data_une_rt_a_13099424a70d.json",
+    "status": 200,
     "content_type": "application/json"
   }
 }
