@@ -14,7 +14,15 @@ from mcpkit.server import READ_ONLY, ToolContext
 from mcpkit.shape import PageInfo, paginate
 
 DatasetCode = Annotated[
-    str, Field(description="Eurostat dataset code from eurostat_search_datasets, e.g. 'nama_10_pc'.")
+    str,
+    Field(
+        min_length=2,
+        max_length=40,
+        description="Eurostat dataset code from eurostat_search_datasets, e.g. 'nama_10_pc'.",
+    ),
+]
+Period = Annotated[
+    str | None, Field(max_length=10, description="Time period, e.g. '2015', '2020-Q1' or '2021-03'.")
 ]
 
 
@@ -115,11 +123,14 @@ class EurostatToolSet:
         async def eurostat_get_data(
             code: DatasetCode,
             filters: Annotated[
-                dict[str, list[str]],
-                Field(description="Dimension -> codes, e.g. {'geo': ['DE', 'FR'], 'unit': ['CP_EUR_HAB']}."),
+                dict[str, Annotated[list[str], Field(min_length=1, max_length=50)]],
+                Field(
+                    max_length=10,
+                    description="Dimension -> codes, e.g. {'geo': ['DE', 'FR'], 'unit': ['CP_EUR_HAB']}.",
+                ),
             ],
-            since: Annotated[str | None, Field(description="First period, e.g. '2015' or '2020-Q1'.")] = None,
-            until: Annotated[str | None, Field(description="Last period.")] = None,
+            since: Period = None,
+            until: Period = None,
             last_periods: Annotated[
                 int | None, Field(ge=1, le=50, description="Latest N periods instead.")
             ] = None,

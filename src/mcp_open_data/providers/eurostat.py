@@ -22,6 +22,7 @@ ATTRIBUTION = "Source: Eurostat (https://ec.europa.eu/eurostat)"
 DATASET_CODE = r"[A-Za-z0-9_]{2,40}"
 DIMENSION = r"[A-Za-z_][A-Za-z0-9_]{0,30}"
 FILTER_VALUE = r"[A-Za-z0-9_.\-]{1,40}"
+PERIOD = r"[0-9]{4}(-[A-Z0-9]{2,3})?"
 
 
 class DatasetInfo(BaseModel):
@@ -93,9 +94,9 @@ class Eurostat:
         if last_periods:
             params.append(("lastTimePeriod", last_periods))
         if since:
-            params.append(("sinceTimePeriod", since))
+            params.append(("sinceTimePeriod", check_code(since, PERIOD, "period", "2020-Q1")))
         if until:
-            params.append(("untilTimePeriod", until))
+            params.append(("untilTimePeriod", check_code(until, PERIOD, "period", "2023")))
         try:
             payload = await self._http().get_json(f"{BASE}/statistics/1.0/data/{code}", params, ttl=DAY)
         except UpstreamError as e:

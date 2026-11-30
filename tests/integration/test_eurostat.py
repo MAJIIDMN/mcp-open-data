@@ -50,6 +50,7 @@ async def test_get_data_returns_flat_rows_labels_and_flags(client):
         ({"code": "nama_10_pc", "filters": {}}, "at least one filter"),
         ({"code": "nama_10_pc", "filters": {"geo": ["DE"]}, "since": "2020", "last_periods": 2}, "not both"),
         ({"code": "nama_10_pc", "filters": {"geo": ["DE&x=1"]}}, "Invalid geo code"),
+        ({"code": "nama_10_pc", "filters": {"geo": ["DE"]}, "since": "2020&x"}, "Invalid period"),
     ],
 )
 async def test_errors_explain_the_fix(client, args, expected):

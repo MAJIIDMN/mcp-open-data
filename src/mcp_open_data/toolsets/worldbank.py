@@ -11,11 +11,17 @@ from pydantic import BaseModel, Field
 from mcp_open_data.providers.worldbank import ATTRIBUTION, HOST, LICENSE, Country, WorldBank
 from mcpkit.errors import InputError
 from mcpkit.registry import TOOLSETS
+from mcpkit.security import clean_text
 from mcpkit.server import READ_ONLY, ToolContext
 from mcpkit.shape import PageInfo, ResponseFormat, paginate
 
 IndicatorId = Annotated[
-    str, Field(description="World Bank indicator id from wb_search_indicators, e.g. 'NY.GDP.PCAP.CD'.")
+    str,
+    Field(
+        min_length=2,
+        max_length=60,
+        description="World Bank indicator id from wb_search_indicators, e.g. 'NY.GDP.PCAP.CD'.",
+    ),
 ]
 Year = Annotated[int, Field(ge=1960, le=2100)]
 
@@ -122,7 +128,7 @@ class WorldBankToolSet:
                     name=h.item.name,
                     unit=h.item.unit or None,
                     topics=h.item.topics if detailed else None,
-                    source_note=h.item.source_note[:300] if detailed else None,
+                    source_note=clean_text(h.item.source_note, 300) if detailed else None,
                 )
                 for h in hits
             ]
@@ -180,12 +186,24 @@ class WorldBankToolSet:
 
         async def wb_list_countries(
             region: Annotated[
-                str | None, Field(description="Region code or name part, e.g. 'EAS' or 'East Asia'.")
+                str | None,
+                Field(
+                    min_length=1,
+                    max_length=60,
+                    description="Region code or name part, e.g. 'EAS' or 'East Asia'.",
+                ),
             ] = None,
             income_level: Annotated[
-                str | None, Field(description="Income code or name part, e.g. 'HIC' or 'upper middle'.")
+                str | None,
+                Field(
+                    min_length=1,
+                    max_length=60,
+                    description="Income code or name part, e.g. 'HIC' or 'upper middle'.",
+                ),
             ] = None,
-            name: Annotated[str | None, Field(description="Part of the country name.")] = None,
+            name: Annotated[
+                str | None, Field(min_length=1, max_length=60, description="Part of the country name.")
+            ] = None,
             include_aggregates: Annotated[
                 bool, Field(description="Include regional and income-group aggregates such as WLD.")
             ] = False,

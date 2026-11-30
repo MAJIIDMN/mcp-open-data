@@ -128,3 +128,8 @@ async def test_invalid_indicator_and_country_errors_say_how_to_fix(client):
         most_recent=3,
     )
     assert bad_range.is_error and "not both" in bad_range.content[0].text
+
+
+async def test_blank_country_name_is_rejected_by_the_schema(client):
+    result = await call(client, "wb_list_countries", name="")
+    assert result.is_error
