@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import Annotated
 
 from mcp.server import MCPServer
@@ -255,6 +256,44 @@ class WorldBankToolSet:
 
         for tool in (wb_search_indicators, wb_get_indicator_data, wb_list_countries, wb_compare_countries):
             server.add_tool(tool, annotations=READ_ONLY)
+
+        @server.resource(
+            "worldbank://indicator/{indicator_id}",
+            name="worldbank-indicator",
+            description="Definition, unit, source and topics of one World Bank indicator.",
+            mime_type="application/json",
+        )
+        async def indicator_metadata(indicator_id: str) -> str:
+            indicator = await wb.indicator(indicator_id)
+            return json.dumps(
+                {**indicator.model_dump(), "license": LICENSE, "attribution": ATTRIBUTION}, indent=2
+            )
+
+        @server.prompt(
+            name="compare_countries",
+            description="Compare countries on an indicator and explain the ranking with sources.",
+        )
+        def compare_prompt(indicator: str, countries: str, year: str = "") -> str:
+            when = f"in {year}" if year else "using each country's latest available year"
+            return (
+                f"Compare {countries} on '{indicator}' {when}.\n"
+                "1. Find the indicator id with wb_search_indicators unless it is already an id.\n"
+                "2. Rank the countries with wb_compare_countries.\n"
+                "3. Answer with a short table (country, year, value), one sentence on the spread, "
+                "and the license and attribution returned by the tool. Say which countries had no data."
+            )
+
+        @server.prompt(
+            name="indicator_trend",
+            description="Describe how an indicator changed over a period for one or more countries.",
+        )
+        def trend_prompt(indicator: str, countries: str, start_year: str, end_year: str) -> str:
+            return (
+                f"Describe how '{indicator}' changed for {countries} from {start_year} to {end_year}.\n"
+                "Find the id with wb_search_indicators, fetch values with wb_get_indicator_data, then report "
+                "the start and end values, the change in percent, and any gaps in the series. "
+                "Do not estimate missing years."
+            )
 
 
 @TOOLSETS.register("worldbank", params=WorldBankParams)

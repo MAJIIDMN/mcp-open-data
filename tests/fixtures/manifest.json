@@ -34,6 +34,11 @@
     "status": 200,
     "content_type": "application/json"
   },
+  "GET https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.CD?format=json&page=1": {
+    "file": "api_worldbank_org_v2_indicator_NY_GDP_PCAP_CD_30bd96eba664.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
   "GET https://api.worldbank.org/v2/source/2/indicator?format=json&page=1&per_page=20000": {
     "file": "api_worldbank_org_v2_source_2_indicator_cd74b37c9681.json",
     "status": 200,

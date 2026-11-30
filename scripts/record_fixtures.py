@@ -51,6 +51,8 @@ SCENARIOS: list[tuple[str, dict]] = [
     ("wb_compare_countries", {"indicator_id": "SI.POV.GINI", "countries": ["IDN", "DEU", "BRA"]}),
 ]
 
+RESOURCES = ["worldbank://indicator/NY.GDP.PCAP.CD"]
+
 KEEP_WORDS = (
     "gdp",
     "population",
@@ -100,6 +102,9 @@ async def main() -> int:
             result = await client.call_tool(tool, args)
             status = "error" if result.is_error else "ok"
             print(f"{status:5} {tool} {json.dumps(args)}")
+        for uri in RESOURCES:
+            await client.read_resource(uri)
+            print(f"ok    read {uri}")
     print(f"Saved {len(set(recorder.saved))} responses to {FIXTURES.relative_to(ROOT)}")
     return 0
 
