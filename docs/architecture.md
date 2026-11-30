@@ -27,9 +27,9 @@ flowchart LR
 
 1. The client calls a tool. The SDK validates arguments against the JSON Schema built from the
    function's type hints and rejects bad input before any code runs.
-2. The toolset checks identifiers that end up in URLs (`mcpkit.security.check_code`) and calls its
-   provider.
-3. The provider builds the URL from a fixed base and calls `HttpClient`. The client refuses any host
+2. The toolset checks rules that span arguments (for example `last_periods` or `since`, not both)
+   and calls its provider.
+3. The provider checks every identifier that ends up in a URL (`mcpkit.security.check_code`), builds the URL from a fixed base and calls `HttpClient`. The client refuses any host
    outside the toolset's allowlist, waits for the per-host rate limiter (5 requests/s by default),
    retries transport errors and 429/5xx with exponential backoff (honouring `Retry-After`), and
    reads through a SQLite cache. Catalogues are cached for 7 days and data for 1 day.

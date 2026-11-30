@@ -8,7 +8,7 @@ the registries.
 
 | Location | Contents | In a new project |
 |---|---|---|
-| `src/mcpkit/` | Registry, config, HTTP client, shaping, search, server, agents, evals, CLI | Keep; depend on a tagged release |
+| `src/mcpkit/` | Registry, config, HTTP client, shaping, search, JSON-stat decoder, server, agents, evals, CLI | Keep; depend on a tagged release |
 | `src/mcp_open_data/` | World Bank and Eurostat toolsets | Replace with your toolsets |
 | `configs/` | Server configs | Rewrite: list your toolsets and `plugins` |
 | `evals/tasks.yaml`, `tests/fixtures/` | Tasks and recorded responses | Replace |
@@ -33,7 +33,7 @@ mcp-open-data = { git = "ssh://git@github.com/MAJIIDMN/mcp-open-data", tag = "v0
 | Registry | Interface | Built in |
 |---|---|---|
 | `TOOLSETS` | `name`, `hosts`, `register(server, ctx)` | `worldbank`, `eurostat` |
-| `AGENTS` | `name`, `async run(task, session) -> Trajectory` | `scripted`, `openai_compat` |
+| `AGENTS` | `name`, `async run(task, session) -> Trajectory` | `scripted`, `openai_compat` (set `system_prompt` for your domain) |
 | `CHECKERS` | `check(answer, expected) -> bool` | `exact`, `numeric`, `set` |
 
 Register with a params model; YAML passes the params and unknown keys are rejected:

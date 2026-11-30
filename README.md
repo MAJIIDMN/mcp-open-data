@@ -169,7 +169,7 @@ make inspect      # MCP Inspector against the stdio server (needs Node.js)
 `make test` output:
 
 ```text
-78 passed in 4.50s
+84 passed in 4.67s
 ```
 
 ## Configuration
@@ -181,8 +181,8 @@ make inspect      # MCP Inspector against the stdio server (needs Node.js)
 | `MCPKIT_CACHE_DIR` | HTTP cache location (default: the user cache dir) |
 | `MCPKIT_LLM_BASE_URL`, `MCPKIT_LLM_MODEL` | Local OpenAI-compatible endpoint for the `openai_compat` agent |
 
-`uvx mcp-open-data` uses the packaged copy of `configs/default.yaml`; pass `--config` to override
-it. Toolsets, agents and checkers are chosen by name in YAML (`{impl: worldbank}`), and `plugins:`
+`uvx mcp-open-data` uses `default_config()` in `src/mcp_open_data/config.py`, which a test keeps
+equal to `configs/default.yaml`; pass `--config` to use a YAML file instead. Toolsets, agents and checkers are chosen by name in YAML (`{impl: worldbank}`), and `plugins:`
 imports project modules that register more of them.
 
 ## Data
@@ -249,6 +249,8 @@ To add a data source, copy `src/mcp_open_data/toolsets/_template.py` and follow
 - HTTP mode has no authentication. It is meant for localhost; do not expose it publicly.
 - Upstream text (indicator names and notes) is cleaned and length-capped, but it is still
   third-party content that a client should treat as data, not instructions.
+- The `openai_compat` agent sends prompts and tool results to whatever `MCPKIT_LLM_BASE_URL` names.
+  The default is a local Ollama server; pointing it at a hosted API sends the data there and may cost money.
 - Rate limits of both APIs are undocumented; the client stays at 5 requests/s per host.
 
 ## Roadmap
