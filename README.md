@@ -108,24 +108,25 @@ Unknown country codes: XYZ. Use ISO3 (IDN) or ISO2 (ID) codes; wb_list_countries
 
 ## Results
 
-The guideline's main metric is how often an agent answers analytical questions correctly with
-these tools. That number needs a model, and this project uses no paid APIs, so it is **TBD** until
-a run with a local model (see [Evaluation](#evaluation)).
+12 analytical tasks from [`evals/tasks.yaml`](evals/tasks.yaml), each checked against an answer read
+from the World Bank or Eurostat response. Model runs use the `openai_compat` agent on the
+[NVIDIA NIM](https://build.nvidia.com) free tier, temperature 0, live APIs, one run per model
+(2026-11-30). The scripted baseline replays a fixed plan on recorded data: it shows the tools
+return the right answers, not that a model picks the right tool.
 
-What is measured now is the baseline: a scripted agent that replays a fixed plan of tool calls for
-each of the 12 tasks in [`evals/tasks.yaml`](evals/tasks.yaml), on recorded responses. It checks
-that the tools return the right answers and how large their outputs are; it does not test whether
-a model picks the right tool.
-
-| Agent | Tasks | Success rate | Tool calls per task | Tool error rate | Output tokens per call (est.) |
+| Agent | Success rate | Tool calls per task | Tool error rate | Output tokens per call (est.) | Task latency p50 |
 |---|---|---|---|---|---|
-| Scripted baseline (recorded data) | 12 | 100.0% | 1.08 | 0.0% | 326.5 |
-| Local model via `openai_compat` | 12 | TBD | TBD | TBD | TBD |
+| Scripted baseline (recorded data) | 100.0% (12/12) | 1.08 | 0.0% | 326.5 | n/a (replay) |
+| `nvidia/nemotron-3-ultra-550b-a55b` | 100.0% (12/12) | 2.0 | 0.0% | 445.3 | 11.5 s |
+| `minimaxai/minimax-m3.1-flash` | 91.7% (11/12) | 2.5 | 0.0% | 446.0 | 24.1 s |
 
-Mean output tokens per call by tool, from the same run: `wb_search_indicators` 587.5,
-`eurostat_search_datasets` 722.0, `wb_compare_countries` 200.7, `wb_get_indicator_data` 270.3,
-`wb_list_countries` 190.0, `eurostat_get_data` 277.0. Latency in this run measures replay from
-disk, not the upstream APIs, so it is not reported as a result.
+The one MiniMax failure was a 429 from the free tier, not a wrong answer. Latency is mostly model
+time.
+
+The first Nemotron run scored 91.7% with a 16.7% tool error rate: it sent years as integers
+(`"since": 2022`), `eurostat_get_data` rejected them, and the model repeated the call until it ran
+out of steps. Accepting integer periods fixed it. Twelve tasks are a smoke test, not a benchmark;
+growing the set to 30 to 50 tasks is on the roadmap.
 
 ## Architecture
 
@@ -169,7 +170,7 @@ make inspect      # MCP Inspector against the stdio server (needs Node.js)
 `make test` output:
 
 ```text
-84 passed in 4.67s
+86 passed in 5.05s
 ```
 
 ## Configuration
@@ -179,7 +180,7 @@ make inspect      # MCP Inspector against the stdio server (needs Node.js)
 | `configs/default.yaml` | Toolsets, server instructions, output token budget |
 | `configs/offline.yaml` | Extends the default and replays `tests/fixtures` instead of calling the APIs |
 | `MCPKIT_CACHE_DIR` | HTTP cache location (default: the user cache dir) |
-| `MCPKIT_LLM_BASE_URL`, `MCPKIT_LLM_MODEL` | Local OpenAI-compatible endpoint for the `openai_compat` agent |
+| `MCPKIT_LLM_BASE_URL`, `MCPKIT_LLM_MODEL`, `MCPKIT_LLM_API_KEY` | OpenAI-compatible endpoint for the `openai_compat` agent: Ollama locally, or NVIDIA NIM with an `nvapi-` key |
 
 `uvx mcp-open-data` uses `default_config()` in `src/mcp_open_data/config.py`, which a test keeps
 equal to `configs/default.yaml`; pass `--config` to use a YAML file instead. Toolsets, agents and checkers are chosen by name in YAML (`{impl: worldbank}`), and `plugins:`
@@ -209,7 +210,7 @@ APIs. See [data/README.md](data/README.md).
 ```bash
 make eval                                     # scripted baseline, offline
 uv run mcpkit eval -c configs/default.yaml -t evals/tasks.yaml \
-  --agent openai_compat --model qwen3:4b      # local model via Ollama, live APIs
+  --agent openai_compat --model nvidia/nemotron-3-ultra-550b-a55b   # live APIs
 ```
 
 Each run writes `summary.md`, `summary.json` and `results.jsonl` (one line per task with every
@@ -241,7 +242,7 @@ To add a data source, copy `src/mcp_open_data/toolsets/_template.py` and follow
 
 ## Limitations
 
-- No real-model results yet; the scripted baseline cannot show tool-selection mistakes.
+- Model results come from 12 tasks and one run per model, so a single task moves the rate by 8 points.
 - Search is keyword-based (BM25), so synonyms the catalogue does not use are missed. For example,
   "co2 emissions" ranks a firm-level indicator (`IC.FRM.CO2.ZS`) above total emissions.
 - `eurostat_describe_dataset` reads codes from the latest period only, and very large Eurostat
@@ -259,7 +260,8 @@ To add a data source, copy `src/mcp_open_data/toolsets/_template.py` and follow
 - [ ] Tried in Claude Desktop
 - [x] Seven tools, caching, retries, actionable errors, tests, documentation
 - [x] Streamable HTTP transport and Docker image
-- [ ] Eval with a local model through `openai_compat`, then 30 to 50 tasks
+- [x] Eval with hosted models through `openai_compat` (NVIDIA NIM free tier)
+- [ ] Grow the eval set to 30 to 50 tasks; run a local model through Ollama
 - [ ] Compare granular and coarse tool designs on success rate
 - [ ] Publish to PyPI and list in the MCP Registry
 - [ ] OAuth for remote mode; demo video
