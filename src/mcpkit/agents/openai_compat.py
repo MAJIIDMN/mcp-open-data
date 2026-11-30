@@ -26,6 +26,7 @@ class OpenAICompatParams(BaseModel):
     base_url: str | None = Field(None, description="Defaults to MCPKIT_LLM_BASE_URL.")
     model: str | None = Field(None, description="Defaults to MCPKIT_LLM_MODEL.")
     max_steps: int = Field(8, ge=1, le=30)
+    max_retries: int = Field(6, ge=0, le=20, description="Retries on 429/5xx; free tiers rate-limit often.")
     temperature: float = 0.0
     system_prompt: str = Field(SYSTEM, description="Must keep the 'ANSWER: <value>' instruction.")
 
@@ -57,7 +58,11 @@ class OpenAICompatAgent:
         if client is None:
             from openai import AsyncOpenAI
 
-            client = AsyncOpenAI(base_url=params.base_url or env.llm_base_url, api_key=env.llm_api_key)
+            client = AsyncOpenAI(
+                base_url=params.base_url or env.llm_base_url,
+                api_key=env.llm_api_key,
+                max_retries=params.max_retries,
+            )
         self.client = client
 
     async def run(self, task: Task, session: ToolSession) -> Trajectory:

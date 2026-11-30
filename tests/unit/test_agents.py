@@ -108,3 +108,10 @@ async def test_openai_compat_system_prompt_comes_from_params(session):
     )
     await agent.run(Task(id="t", question="?", expected="x"), session)
     assert fake.requests[0]["messages"][0]["content"] == "Open data. ANSWER: <v>"
+
+
+def test_openai_compat_client_retries_rate_limits():
+    agent = AGENTS.create(
+        {"impl": "openai_compat", "model": "m", "base_url": "http://127.0.0.1:9/v1", "max_retries": 9}
+    )
+    assert agent.client.max_retries == 9
