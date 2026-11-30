@@ -1,0 +1,12 @@
+services:
+  mcp-open-data:
+    build: .
+    image: mcp-open-data:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - http-cache:/home/app/.cache/mcpkit
+    restart: unless-stopped
+
+volumes:
+  http-cache:
