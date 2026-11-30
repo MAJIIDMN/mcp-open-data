@@ -112,8 +112,14 @@ class WorldBank:
             )
             _check_error(payload, what)
             meta = payload[0]
+            pages = int(meta.get("pages") or 1)
+            if pages > MAX_PAGES:
+                raise InputError(
+                    f"The {what} request spans {pages} pages; narrow it with fewer countries or a shorter "
+                    "date range."
+                )
             rows.extend(payload[1] or [])
-            if page >= int(meta.get("pages") or 1):
+            if page >= pages:
                 break
             page += 1
         return meta, rows
