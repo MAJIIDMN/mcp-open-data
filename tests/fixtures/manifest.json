@@ -43,5 +43,35 @@
     "file": "api_worldbank_org_v2_source_2_indicator_cd74b37c9681.json",
     "status": 200,
     "content_type": "application/json"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en": {
+    "file": "ec_europa_eu_eurostat_api_dissemination_catalogue_toc_txt_e814467651da.json",
+    "status": 200,
+    "content_type": "text/plain"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?foo=bar&format=JSON&lang=EN&lastTimePeriod=1": {
+    "file": "eu_eurostat_api_dissemination_statistics_1_0_data_nama_10_pc_f7af4d54dedf.json",
+    "status": 400,
+    "content_type": "application/json"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&geo=DE&geo=FR&lang=EN&na_item=B1GQ&sinceTimePeriod=2022&unit=CP_EUR_HAB": {
+    "file": "eu_eurostat_api_dissemination_statistics_1_0_data_nama_10_pc_69c1cab4bbb9.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&geo=ZZ&lang=EN&lastTimePeriod=1": {
+    "file": "eu_eurostat_api_dissemination_statistics_1_0_data_nama_10_pc_a44fdea9fe0f.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&lang=EN&lastTimePeriod=1": {
+    "file": "eu_eurostat_api_dissemination_statistics_1_0_data_nama_10_pc_f68f2c74c825.json",
+    "status": 200,
+    "content_type": "application/json"
+  },
+  "GET https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/notadataset?format=JSON&geo=DE&lang=EN": {
+    "file": "u_eurostat_api_dissemination_statistics_1_0_data_notadataset_26ac67a70ff2.json",
+    "status": 404,
+    "content_type": "application/json"
   }
 }

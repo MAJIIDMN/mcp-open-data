@@ -49,6 +49,19 @@ SCENARIOS: list[tuple[str, dict]] = [
         {"indicator_id": "NY.GDP.PCAP.CD", "countries": ["IDN", "VNM", "THA"], "year": 2020},
     ),
     ("wb_compare_countries", {"indicator_id": "SI.POV.GINI", "countries": ["IDN", "DEU", "BRA"]}),
+    ("eurostat_search_datasets", {"query": "gdp per capita"}),
+    ("eurostat_describe_dataset", {"code": "nama_10_pc"}),
+    (
+        "eurostat_get_data",
+        {
+            "code": "nama_10_pc",
+            "filters": {"geo": ["DE", "FR"], "unit": ["CP_EUR_HAB"], "na_item": ["B1GQ"]},
+            "since": "2022",
+        },
+    ),
+    ("eurostat_get_data", {"code": "nama_10_pc", "filters": {"geo": ["ZZ"]}, "last_periods": 1}),
+    ("eurostat_get_data", {"code": "nama_10_pc", "filters": {"foo": ["bar"]}, "last_periods": 1}),
+    ("eurostat_get_data", {"code": "notadataset", "filters": {"geo": ["DE"]}}),
 ]
 
 RESOURCES = ["worldbank://indicator/NY.GDP.PCAP.CD"]
@@ -79,6 +92,13 @@ def trim(request: httpx2.Request, body: bytes) -> bytes:
             r["sourceNote"] = r.get("sourceNote", "")[:400]
         meta.update(total=len(rows), pages=1)
         return json.dumps([meta, rows]).encode()
+    if request.url.path.endswith("/catalogue/toc/txt"):
+        lines = body.decode().splitlines()
+        datasets = [
+            line for line in lines[1:] if '"dataset"' in line and any(w in line.lower() for w in KEEP_WORDS)
+        ]
+        keep = [lines[0], *datasets[:400]]
+        return ("\n".join(keep) + "\n").encode()
     return body
 
 
@@ -91,9 +111,9 @@ def scenarios() -> list[tuple[str, dict]]:
 
 
 async def main() -> int:
+    config = load_config(ROOT / "configs" / "default.yaml")
     if FIXTURES.exists():
         shutil.rmtree(FIXTURES)
-    config = load_config(ROOT / "configs" / "default.yaml")
     config.http.cache = False
     recorder = RecordingTransport(httpx2.AsyncHTTPTransport(), FIXTURES, trim)
     server, _ = build_server(config, transport=recorder)

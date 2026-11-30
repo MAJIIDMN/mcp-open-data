@@ -1,0 +1,401 @@
+"title"	"code"	"type"	"last update of data"	"last table structure change"	"data start"	"data end"	"values"
+"                    Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data"	"namq_10_gdp"	"dataset"	"30.11.2026"	"29.10.2026"	"1978-Q1"	"2026-Q3"	8417851
+"                    Exports and imports by counterpart area - quarterly data"	"namq_10_exi"	"dataset"	"30.11.2026"	"30.10.2026"	"1978-Q1"	"2026-Q3"	753470
+"                Gross domestic product (GDP) and main components (output, expenditure and income) - annual data"	"nama_10_gdp"	"dataset"	"27.11.2026"	"20.10.2026"	"1975"	"2025"	1088100
+"                Unemployment - monthly data - vintages from 2021 onwards"	"ei_lm_m_vtg"	"dataset"	"19.11.2026"	"19.11.2026"	"1983-01"	"2026-09"	1746450
+"                Unemployment - monthly data - vintages from 2001 to 2020"	"ei_lm_m_vtgfix"	"dataset"	"26.03.2024"	"08.08.2025"	"1980-01"	"2020-11"	3093318
+"                Gross domestic product (GDP) - quarterly data - vintages based on ESA 2010"	"ei_na_q_vtg"	"dataset"	"19.11.2026"	"19.11.2026"	"1995-Q1"	"2026-Q3"	55842
+"                            Internet facilities, robotics, precision farming and machinery for livestock management in farms by economic size of farm, farm type and NUTS 2 region"	"ef_mp_digi"	"dataset"	"17.06.2026"	"17.06.2026"	"2023"	"2023"	317608
+"                    Animal populations by NUTS 2 region"	"apro_mt_ls_r"	"dataset"	"29.09.2026"	"29.09.2026"	"1977"	"2025"	462427
+"                    Population on 1 January by age, sex and NUTS 2 region"	"demo_r_d2jan"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	4671284
+"                    Population density by NUTS 3 region"	"demo_r_d3dens"	"dataset"	"25.02.2026"	"25.02.2026"	"1990"	"2024"	57129
+"                    Population on 1 January by age group, sex and NUTS 2 region"	"demo_r_pjangroup"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	1031128
+"                    Population on 1 January by age group, sex and NUTS 3 region"	"demo_r_pjangrp3"	"dataset"	"19.11.2026"	"20.01.2026"	"2014"	"2025"	1536608
+"                    Population on 1 January by broad age group, sex and NUTS 3 region"	"demo_r_pjanaggr3"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	735643
+"                    Population structure indicators by NUTS 2 region"	"demo_r_pjanind2"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	747082
+"                    Population structure indicators by NUTS 3 region"	"demo_r_pjanind3"	"dataset"	"19.11.2026"	"20.01.2026"	"2014"	"2025"	1177511
+"                    Population change - Demographic balance and crude rates at regional level (NUTS 3) "	"demo_r_gind3"	"dataset"	"21.07.2026"	"22.06.2026"	"2000"	"2026"	490793
+"                    Infant mortality by NUTS 2 region"	"demo_r_minf"	"dataset"	"15.07.2026"	"24.02.2026"	"1990"	"2024"	12737
+"                    Infant mortality rates by NUTS 2 region"	"demo_r_minfind"	"dataset"	"13.11.2026"	"07.10.2026"	"1990"	"2024"	13589
+"                    Life expectancy by age, sex and NUTS 2 region"	"demo_r_mlifexp"	"dataset"	"13.11.2026"	"13.03.2026"	"1990"	"2024"	3592013
+"                            Population by single year of age and NUTS 3 region"	"cens_11ag_r3"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	722521
+"                            Population by marital status and NUTS 3 region"	"cens_11ms_r3"	"dataset"	"01.04.2019"	"10.01.2024"	"2011"	"2011"	1391604
+"                            Population by family status and NUTS 3 region"	"cens_11fs_r3"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	1409421
+"                            Population by current activity status, educational attainment level and NUTS 2 region"	"cens_11aed_r2"	"dataset"	"01.04.2019"	"10.01.2024"	"2011"	"2011"	2425928
+"                            Population by current activity status, occupation and NUTS 2 region"	"cens_11ao_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	3140674
+"                            Population by current activity status, NACE Rev. 2 activity and NUTS 2 region"	"cens_11an_r2"	"dataset"	"23.07.2015"	"31.01.2024"	"2011"	"2011"	3110101
+"                            Population by status in employment, occupation and NUTS 2 region"	"cens_11empo_r2"	"dataset"	"01.04.2019"	"10.01.2024"	"2011"	"2011"	3636204
+"                            Population by status in employment, NACE Rev. 2 activity and NUTS 2 region"	"cens_11empn_r2"	"dataset"	"22.07.2015"	"31.01.2024"	"2011"	"2011"	3694015
+"                            Population by country of citizenship at national level"	"cens_11ctz_n"	"dataset"	"26.08.2015"	"25.04.2024"	"2011"	"2011"	584812
+"                            Population by group of citizenship, occupation and NUTS 2 region"	"cens_11ctzo_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	749466
+"                            Population by country of birth at national level"	"cens_11cob_n"	"dataset"	"26.08.2015"	"25.04.2024"	"2011"	"2011"	577992
+"                            Population by group of country of birth, educational attainment level and NUTS 2 region"	"cens_11cobe_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	703304
+"                            Population by group of country of birth, current activity status and NUTS 2 region"	"cens_11coba_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	423244
+"                            Population by group of country of birth, occupation and NUTS 2 region"	"cens_11cobo_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	744376
+"                            Population by period of arrival in the country, country of birth and NUTS 2 region"	"cens_11arco_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	111558
+"                        Population by housing arrangement and NUTS 2 region"	"cens_11hou_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	76991
+"                        Population by sex, citizenship and NUTS 3 region"	"cens_01rsctz"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	77613
+"                        Population by sex, age group, current activity status and NUTS 3 region"	"cens_01rapop"	"dataset"	"27.03.2009"	"11.10.2024"	"2001"	"2001"	555759
+"                        Total and active population by sex, age, employment status, residence one year prior to the census and NUTS 3 region"	"cens_01ramigr"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	1482371
+"                        Population by sex, age group, educational attainment level, current activity status and NUTS 3 region"	"cens_01rews"	"dataset"	"27.03.2009"	"14.10.2024"	"2001"	"2001"	210708
+"                        Population by sex, age group, household status and NUTS 3 region"	"cens_01rhtype"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	354029
+"                        Population by sex, age group, size of household and NUTS 3 region"	"cens_01rhsize"	"dataset"	"09.02.2011"	"03.01.2024"	"2001"	"2001"	288476
+"                    Gross domestic product (GDP) at current market prices by NUTS 2 region"	"nama_10r_2gdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	75931
+"                    Average annual population to calculate regional GDP data (thousand persons) by NUTS 3 region"	"nama_10r_3popgdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	42409
+"                    Gross domestic product (GDP) at current market prices by NUTS 3 region"	"nama_10r_3gdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	296322
+"                    Gross domestic product (GDP) and Gross value added (GVA) in volume by NUTS 2 region"	"nama_10r_2gvagr"	"dataset"	"23.03.2026"	"10.02.2026"	"2000"	"2024"	39980
+"                    Ratio of the proportion of tertiary students over the proportion of the population by NUTS 1 and NUTS 2 region"	"educ_uoe_enrt05"	"dataset"	"23.11.2026"	"04.11.2026"	"2013"	"2025"	4574
+"                    Pupils aged 4 to the starting age of compulsory education at primary level by NUTS 2 region - % of corresponding age population"	"educ_uoe_enra17"	"dataset"	"23.11.2026"	"04.11.2026"	"2013"	"2025"	4843
+"                    Pupils aged 3 to the starting age of compulsory education at primary level by NUTS 2 region - % of corresponding age population"	"educ_uoe_enra22"	"dataset"	"23.11.2026"	"04.11.2026"	"2013"	"2025"	4260
+"                    Population in private households by educational attainment level and NUTS 2 region"	"edat_lfse_04"	"dataset"	"30.10.2026"	"11.06.2026"	"2000"	"2025"	641619
+"                    Employed persons in technology and knowledge-intensive sectors by NACE Rev. 2 activity, NUTS 1 region and occupation (2008-2026)"	"htec_emp_risco2"	"dataset"	"30.10.2026"	"17.04.2026"	"2008"	"2025"	634370
+"                    Causes of death - infant mortality by NUTS 2 region of residence, 3 year average"	"hlth_cd_yinfr"	"dataset"	"13.03.2026"	"13.03.2026"	"2013"	"2023"	5871380
+"                    Causes of death - infant mortality by NUTS 2 region of occurrence, 3 year average"	"hlth_cd_yinfo"	"dataset"	"13.03.2026"	"13.03.2026"	"2013"	"2023"	10250605
+"                    Peri-neonatal mortality by age of mother and parity, by NUTS 2 region of residence and occurrence, 3 year average"	"hlth_cd_yperro"	"dataset"	"22.05.2026"	"13.03.2026"	"2013"	"2023"	1192888
+"                    Fetal, peri- and neonatal mortality rates by NUTS 2 region of occurrence, 3 year average"	"hlth_cd_yperrto"	"dataset"	"13.03.2026"	"13.03.2026"	"2013"	"2023"	41237
+"                    Population in private households by citizenship, labour status and NUTS 2 region"	"lfst_r_lfsd2pwn"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	3929722
+"                    Population in private households by country of birth, labour status and NUTS 2 region"	"lfst_r_lfsd2pwc"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	4171808
+"                    Population in private households by educational attainment level and NUTS 2 region"	"lfst_r_lfsd2pop"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	1872394
+"                    Unemployment rates by educational attainment level and NUTS 2 region"	"lfst_r_lfu3rt"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	963640
+"                    Persons in long-term unemployment (12 months or more) by educational attainment level and NUTS 2 region"	"lfst_r_lfu2ltu"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	1675635
+"                    Unemployment rates by country of birth and NUTS 2 region"	"lfst_r_lfur2gac"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	509529
+"                    Unemployment rates by citizenship and NUTS 2 region"	"lfst_r_lfur2gan"	"dataset"	"30.10.2026"	"17.04.2026"	"1999"	"2025"	467120
+"                    Regional disparities in unemployment rates (NUTS level 2, NUTS level 3)"	"lfst_r_lmdur"	"dataset"	"14.07.2026"	"14.07.2026"	"1999"	"2025"	5894
+"                    Regional disparities in long-term unemployment rates (NUTS level 2)"	"lfst_r_lmdltu"	"dataset"	"02.10.2026"	"02.10.2026"	"1999"	"2025"	442
+"                    Households with access to the internet at home"	"isoc_r_iacc_h"	"dataset"	"25.06.2026"	"17.04.2026"	"2006"	"2025"	5848
+"                    Individuals who used the internet, frequency of use and activities"	"isoc_r_iuse_i"	"dataset"	"17.04.2026"	"17.04.2026"	"2006"	"2025"	66172
+"                    Individuals who used the internet for interaction with public authorities"	"isoc_r_gov_i"	"dataset"	"17.04.2026"	"17.04.2026"	"2008"	"2025"	16776
+"                    Individuals who ordered goods or services over the internet for private use"	"isoc_r_blt12_i"	"dataset"	"17.04.2026"	"17.04.2026"	"2006"	"2025"	68826
+"                    Individuals who accessed the internet away from home or work (2012-2019)"	"isoc_r_iumd_i"	"dataset"	"16.06.2024"	"10.01.2024"	"2012"	"2019"	5024
+"                    Use of computers and the internet by employees, by NACE Rev. 2 activity and NUTS 2 region"	"isoc_r_ci_cm_pn2"	"dataset"	"15.06.2026"	"26.01.2026"	"2023"	"2025"	5117
+"                    Internet access by NACE Rev. 2 activity and NUTS 2 region"	"isoc_r_ci_in_en2"	"dataset"	"15.06.2026"	"26.01.2026"	"2023"	"2025"	21005
+"                    Type of connections to the internet by NACE Rev. 2 activity and NUTS 2 region"	"isoc_r_ci_it_en2"	"dataset"	"15.06.2026"	"26.01.2026"	"2023"	"2025"	117824
+"                Persons at risk of poverty or social exclusion by NUTS 2 region"	"ilc_peps11n"	"dataset"	"20.10.2026"	"13.10.2026"	"2015"	"2025"	3407
+"                At-risk-of-poverty rate by NUTS 2 region"	"ilc_li41"	"dataset"	"20.10.2026"	"14.10.2026"	"2003"	"2025"	5394
+"                At-risk-of-poverty rate before social transfers (pensions excluded from social transfers) by NUTS 2 region"	"ilc_li10_r"	"dataset"	"20.10.2026"	"14.10.2026"	"2003"	"2025"	4712
+"                Persons living in households with very low work intensity by NUTS 2 region (population aged 0 to 64 years)"	"ilc_lvhl21n"	"dataset"	"20.10.2026"	"14.10.2026"	"2014"	"2025"	3402
+"                    Population density by metropolitan region"	"met_d3dens"	"dataset"	"14.03.2024"	"29.02.2024"	"2018"	"2023"	1990
+"                    Population on 1 January by five year age group, sex and metropolitan region"	"met_pjangrp3"	"dataset"	"07.05.2024"	"07.05.2024"	"2014"	"2023"	216867
+"                    Population on 1 January by broad age group, sex and metropolitan region"	"met_pjanaggr3"	"dataset"	"07.05.2024"	"13.03.2024"	"1990"	"2023"	124574
+"                    Population on 1st January by age, sex, type of projection and metropolitan region"	"met_proj_19rp"	"dataset"	"20.12.2022"	"20.12.2022"	"2019"	"2100"	67650
+"                    Gross domestic product (GDP) at current market prices by metropolitan region"	"met_10r_3gdp"	"dataset"	"28.02.2024"	"28.02.2024"	"2000"	"2022"	48109
+"                    Average annual population to calculate regional GDP data by metropolitan region"	"met_10r_3pgdp"	"dataset"	"28.02.2024"	"28.02.2024"	"2000"	"2022"	6914
+"                    Economically active population by sex, age and metropolitan region"	"met_lfp3pop"	"dataset"	"27.06.2024"	"27.06.2024"	"1999"	"2023"	84141
+"                    Unemployment by sex, age and metropolitan region"	"met_lfu3pers"	"dataset"	"27.06.2024"	"27.06.2024"	"1999"	"2023"	68649
+"                    Unemployment rates by sex, age and metropolitan region"	"met_lfu3rt"	"dataset"	"27.06.2024"	"27.06.2024"	"1999"	"2023"	69868
+"                    Population by sex, age and metropolitan region"	"met_lfsd3pop"	"dataset"	"27.06.2024"	"27.06.2024"	"1999"	"2023"	34587
+"                    Population aged 25-64 by educational attainment level, sex and metropolitan region"	"met_edat_lfse4"	"dataset"	"27.06.2024"	"27.06.2024"	"2009"	"2023"	37241
+"                    Population density by other typologies"	"urt_d3dens"	"dataset"	"14.03.2024"	"29.02.2024"	"2018"	"2023"	2729
+"                    Population on 1 January by five year age group, sex and other typologies"	"urt_pjangrp3"	"dataset"	"28.10.2026"	"18.02.2026"	"2014"	"2025"	279812
+"                    Population on 1 January by broad age group, sex and other typologies"	"urt_pjanaggr3"	"dataset"	"28.10.2026"	"28.10.2026"	"1990"	"2025"	129777
+"                    Population on 1st January by age, sex, type of projection and other typologies"	"urt_proj_19rp"	"dataset"	"20.12.2022"	"20.12.2022"	"2019"	"2100"	86346
+"                    Gross domestic product (GDP) at current market prices by other typologies"	"urt_10r_3gdp"	"dataset"	"28.10.2026"	"28.10.2026"	"2000"	"2024"	25392
+"                    Average annual population to calculate regional GDP data by other typologies"	"urt_10r_3pgdp"	"dataset"	"28.10.2026"	"28.10.2026"	"2000"	"2024"	8121
+"                    Economically active population by sex, age and other typologies"	"urt_lfp3pop"	"dataset"	"28.10.2026"	"28.10.2026"	"1999"	"2025"	75830
+"                    Unemployment by sex, age and other typologies"	"urt_lfu3pers"	"dataset"	"28.10.2026"	"28.10.2026"	"1999"	"2025"	69984
+"                    Unemployment rates by sex, age and other typologies"	"urt_lfu3rt"	"dataset"	"28.10.2026"	"28.10.2026"	"1999"	"2025"	72555
+"                    Population by sex, age and other typologies"	"urt_lfsd3pop"	"dataset"	"28.10.2026"	"28.10.2026"	"1999"	"2025"	31714
+"                    Population aged 25-64 by educational attainment level, sex and other typologies"	"urt_edat_lfse4"	"dataset"	"28.10.2026"	"26.06.2026"	"2009"	"2025"	47975
+"                    Population change - Demographic balance and crude rates at regional level (NUTS 3) "	"demo_r_gind3"	"dataset"	"21.07.2026"	"22.06.2026"	"2000"	"2026"	490793
+"                    Population structure indicators by NUTS 3 region"	"demo_r_pjanind3"	"dataset"	"19.11.2026"	"20.01.2026"	"2014"	"2025"	1177511
+"                    Gross domestic product (GDP) at current market prices by NUTS 3 region"	"nama_10r_3gdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	296322
+"                    Gross domestic product (GDP) at current market prices by other typologies"	"urt_10r_3gdp"	"dataset"	"28.10.2026"	"28.10.2026"	"2000"	"2024"	25392
+"                Population in private households by educational attainment level and degree of urbanisation"	"edat_lfs_9913"	"dataset"	"30.10.2026"	"16.04.2026"	"2004"	"2025"	702576
+"                Population in private households by educational attainment level, country of birth and degree of urbanisation"	"edat_lfs_9915"	"dataset"	"30.10.2026"	"16.04.2026"	"2004"	"2025"	407638
+"                Population in private households by educational attainment level, citizenship and degree of urbanisation"	"edat_lfs_9916"	"dataset"	"30.10.2026"	"16.04.2026"	"2004"	"2025"	373340
+"                        Share of population living in a dwelling not comfortably cool during summer time by income quintile and degree of urbanisation"	"ilc_hcmp03"	"dataset"	"11.03.2026"	"17.07.2026"	"2012"	"2012"	903
+"                        Share of population having moved to other dwelling within the last five year period by tenure status and degree of urbanisation"	"ilc_hcmp05"	"dataset"	"11.03.2026"	"11.03.2026"	"2012"	"2012"	751
+"                        Distribution of population by level of difficulty in accessing public transport, income quintile and degree of urbanisation"	"ilc_hcmp06"	"dataset"	"11.03.2026"	"17.07.2026"	"2012"	"2012"	3612
+"                Persons at risk of poverty or social exclusion by degree of urbanisation - EU 2020 strategy"	"ilc_peps13"	"dataset"	"06.10.2026"	"30.04.2026"	"2003"	"2025"	4634
+"                Persons at risk of poverty or social exclusion by degree of urbanisation"	"ilc_peps13n"	"dataset"	"06.10.2026"	"30.04.2026"	"2015"	"2025"	2335
+"                At-risk-of-poverty rate by degree of urbanisation"	"ilc_li43"	"dataset"	"06.10.2026"	"30.04.2026"	"2003"	"2025"	4640
+"                At-risk-of-poverty rate after deducting housing costs by degree of urbanisation"	"ilc_li48"	"dataset"	"19.10.2026"	"30.04.2026"	"2003"	"2025"	3098
+"                Distribution of population aged 18 and over by health status, age group, sex and degree of urbanisation"	"ilc_lvhl01"	"dataset"	"06.07.2026"	"21.10.2026"	"2003"	"2025"	138915
+"                Persons living in households with very low work intensity by degree of urbanisation (population aged 0 to 59 years) - EU 2020 strategy"	"ilc_lvhl23"	"dataset"	"06.07.2026"	"30.04.2026"	"2003"	"2025"	6446
+"                Distribution of population by degree of urbanisation, dwelling type and income group"	"ilc_lvho01"	"dataset"	"06.07.2026"	"21.05.2026"	"2003"	"2025"	74984
+"                Overcrowding rate by degree of urbanisation - total population"	"ilc_lvho05d"	"dataset"	"06.07.2026"	"30.04.2026"	"2003"	"2025"	2337
+"                Share of people living in under-occupied dwellings by degree of urbanisation - total population"	"ilc_lvho50d"	"dataset"	"06.07.2026"	"30.04.2026"	"2003"	"2025"	2334
+"                Distribution of population by housing cost burden and degree of urbanisation"	"ilc_lvho29"	"dataset"	"29.10.2026"	"22.05.2026"	"2003"	"2025"	11505
+"                    Unemployment rates by degree of urbanisation"	"lfst_r_urgau"	"dataset"	"30.10.2026"	"17.04.2026"	"1992"	"2025"	291454
+"                    Unemployment rates by country of birth and degree of urbanisation"	"lfst_r_lfur2gacu"	"dataset"	"30.10.2026"	"17.04.2026"	"1995"	"2025"	192730
+"                    Unemployment rates by citizenship and degree of urbanisation"	"lfst_r_lfur2ganu"	"dataset"	"30.10.2026"	"17.04.2026"	"1995"	"2025"	177881
+"                    Population in private households by citizenship, labour status and degree of urbanisation"	"lfst_r_pgauwsn"	"dataset"	"30.10.2026"	"17.04.2026"	"1995"	"2025"	1379995
+"                    Population in private households by country of birth, labour status and degree of urbanisation"	"lfst_r_pgauwsc"	"dataset"	"30.10.2026"	"17.04.2026"	"1995"	"2025"	1449761
+"                    Population in private households by degree of urbanisation and labour status"	"lfsa_pgauws"	"dataset"	"30.10.2026"	"17.04.2026"	"1983"	"2025"	1859016
+"                    Population in private households by degree of urbanisation and labour status - quarterly data"	"lfsq_pgauws"	"dataset"	"11.09.2026"	"11.09.2026"	"1998-Q1"	"2026-Q2"	6080876
+"                    Population in private households by migration status and degree of urbanisation"	"lfst_r_pgaum"	"dataset"	"30.10.2026"	"17.04.2026"	"2021"	"2025"	146949
+"                    Transition from unemployment to employment by degree of urbanisation (annual averages of quarterly transitions, estimated probabilities) - statistics under development"	"lfsi_long_e03"	"dataset"	"11.06.2026"	"12.03.2026"	"2011"	"2025"	7002
+"                    Transition from employment to unemployment by degree of urbanisation (annual averages of quarterly transitions, estimated probabilities) - statistics under development"	"lfsi_long_e04"	"dataset"	"11.06.2026"	"12.03.2026"	"2011"	"2025"	3737
+"                        Population in private households by care responsibilities and degree of urbanisation (2018)"	"lfso_18cresdu"	"dataset"	"04.02.2022"	"03.01.2024"	"2018"	"2018"	30154
+"                        Population in private households with childcare responsibilities by use of childcare services and degree of urbanisation (2018)"	"lfso_18cusedu"	"dataset"	"04.02.2022"	"03.01.2024"	"2018"	"2018"	25375
+"                        Households - type of connection to the internet (2003-2021)"	"isoc_ci_it_h"	"dataset"	"16.06.2024"	"03.01.2024"	"2003"	"2021"	95945
+"                        Individuals - devices used to access the internet"	"isoc_ci_dev_i"	"dataset"	"17.04.2026"	"16.12.2025"	"2016"	"2025"	290018
+"                        Individuals - mobile internet access (2011-2019)"	"isoc_ci_im_i"	"dataset"	"16.06.2024"	"03.01.2024"	"2011"	"2019"	348394
+"                        Households - reasons for not having internet access at home (2005-2019)"	"isoc_pibi_rni"	"dataset"	"16.06.2024"	"03.01.2024"	"2005"	"2019"	111230
+"                        Households - level of internet access"	"isoc_ci_in_h"	"dataset"	"25.06.2026"	"16.12.2025"	"2002"	"2025"	11780
+"                        Individuals - devices used to access the internet"	"isoc_ci_dev_i"	"dataset"	"17.04.2026"	"16.12.2025"	"2016"	"2025"	290018
+"                        Individuals - internet use"	"isoc_ci_ifp_iu"	"dataset"	"17.04.2026"	"16.12.2025"	"2002"	"2025"	530232
+"                        Individuals - frequency of internet use"	"isoc_ci_ifp_fu"	"dataset"	"17.04.2026"	"16.12.2025"	"2003"	"2025"	612998
+"                        Individuals - places of internet use (2002-2019)"	"isoc_ci_ifp_pu"	"dataset"	"16.06.2024"	"03.01.2024"	"2002"	"2019"	614185
+"                        Individuals - internet activities"	"isoc_ci_ac_i"	"dataset"	"17.04.2026"	"16.12.2025"	"2002"	"2025"	2808618
+"                        Internet purchases by individuals (2020 onwards)"	"isoc_ec_ib20"	"dataset"	"17.04.2026"	"16.12.2025"	"2020"	"2025"	530838
+"                        Internet purchases - goods or services (2020 onwards)"	"isoc_ec_ibgs"	"dataset"	"17.04.2026"	"16.12.2025"	"2020"	"2025"	2124325
+"                        Internet purchases - origin of sellers (2020-2023)"	"isoc_ec_ibos"	"dataset"	"17.04.2026"	"03.01.2024"	"2020"	"2023"	230247
+"                        Internet purchases - collaborative economy (2020 onwards)"	"isoc_ec_ce_i"	"dataset"	"17.04.2026"	"16.12.2025"	"2020"	"2025"	275974
+"                        Internet purchases - money spent (2020-2021)"	"isoc_ec_ibm"	"dataset"	"16.06.2024"	"03.01.2024"	"2020"	"2021"	220926
+"                        Internet purchases - problems encountered (2021 onwards)"	"isoc_ec_iprb21"	"dataset"	"17.04.2026"	"17.04.2026"	"2021"	"2025"	371145
+"                        Internet purchases - perceived barriers (2021)"	"isoc_ec_inb21"	"dataset"	"16.06.2024"	"19.09.2023"	"2021"	"2021"	47493
+"                        Financial activities over the internet (2020 onwards)"	"isoc_ec_ifi20"	"dataset"	"17.04.2026"	"16.12.2025"	"2020"	"2025"	137764
+"                        Internet purchases by individuals (2002-2019)"	"isoc_ec_ibuy"	"dataset"	"16.06.2024"	"03.01.2024"	"2002"	"2019"	3971859
+"                        Problems encountered by individuals when buying/ordering over the internet (2002-2019)"	"isoc_ec_iprb"	"dataset"	"16.06.2024"	"03.01.2024"	"2002"	"2019"	496408
+"                        Perceived barriers to buying/ordering over the internet (2002-2019)"	"isoc_ec_inb"	"dataset"	"16.06.2024"	"03.01.2024"	"2002"	"2019"	285398
+"                        Financial activities over the internet (2016-2019)"	"isoc_ec_ifi"	"dataset"	"16.06.2024"	"03.01.2024"	"2016"	"2019"	97922
+"                        Financial activities over the internet (2020 onwards)"	"isoc_ec_ifi20"	"dataset"	"17.04.2026"	"16.12.2025"	"2020"	"2025"	137764
+"                        Security related problems experienced when using the internet (2004-2019)"	"isoc_cisci_pb"	"dataset"	"16.06.2024"	"03.01.2024"	"2004"	"2019"	241772
+"                        Activities via internet not done because of security concerns (2010-2019)"	"isoc_cisci_ax"	"dataset"	"16.06.2024"	"03.01.2024"	"2010"	"2019"	133949
+"                        Internet of Things - use"	"isoc_iiot_use"	"dataset"	"17.04.2026"	"27.05.2025"	"2020"	"2024"	241829
+"                        Internet of Things - barriers to use"	"isoc_iiot_bx"	"dataset"	"17.04.2026"	"24.06.2025"	"2020"	"2024"	366048
+"                Population on 1 January by age groups and sex - cities and greater cities"	"urb_cpop1"	"dataset"	"12.11.2026"	"03.09.2026"	"1989"	"2025"	612759
+"                Population structure - cities and greater cities"	"urb_cpopstr"	"dataset"	"12.11.2026"	"03.09.2026"	"1989"	"2025"	192436
+"                Population by citizenship and country of birth - cities and greater cities"	"urb_cpopcb"	"dataset"	"12.11.2026"	"03.09.2026"	"1990"	"2025"	128934
+"                Fertility and mortality - cities and greater cities"	"urb_cfermor"	"dataset"	"12.11.2026"	"03.09.2026"	"1990"	"2025"	141913
+"                Population on 1 January by age groups and sex - functional urban areas"	"urb_lpop1"	"dataset"	"12.11.2026"	"03.09.2026"	"1989"	"2025"	459634
+"                Population structure - functional urban areas"	"urb_lpopstr"	"dataset"	"12.11.2026"	"03.09.2026"	"1989"	"2025"	135483
+"                Population by citizenship and country of birth - functional urban areas"	"urb_lpopcb"	"dataset"	"12.11.2026"	"03.09.2026"	"1990"	"2025"	81777
+"                Fertility and mortality - functional urban areas"	"urb_lfermor"	"dataset"	"12.11.2026"	"03.09.2026"	"1990"	"2025"	102057
+"            Land cover for FAO Forest categories by NUTS 2 region"	"lan_lcv_fao"	"dataset"	"25.07.2025"	"23.07.2025"	"2009"	"2022"	20049
+"                            Gross domestic product at market prices - ENP-South countries"	"enps_nama_10_gdp"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2025"	480
+"                            Gross domestic product at market prices by expenditure - ENP-South countries"	"enps_nama_10_gdp_ea"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	1314
+"                            Gross domestic product (GDP) per capita - ENP-South countries"	"enps_nama_10_pc"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2025"	147
+"                            External balance of goods and services - % per GDP, ENP-South countries"	"enps_nama_gdp_ext"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	202
+"                            Population density - ENP-South countries"	"enps_demo_dens"	"dataset"	"05.03.2026"	"12.05.2025"	"2005"	"2024"	131
+"                            Population on 1 January by sex and age group - ENP-South countries"	"enps_demo_pjangr"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2025"	4061
+"                            Average population mid-year by sex and age group - ENP-South countries"	"enps_demo_pjangry"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	1605
+"                            Crude rate of birth, of dead and of population change - ENP-South countries"	"enps_demo_gind"	"dataset"	"05.03.2026"	"12.05.2025"	"2005"	"2024"	432
+"                            Infant mortality rate by sex - ENP-South countries"	"enps_demo_infant"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	291
+"                            Mortality rate (under age 5) by sex - ENP-South countries"	"enps_demo_under5"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	254
+"                            Life expectancy at birth by sex - ENP-South countries"	"enps_demo_mlexpec"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2025"	373
+"                            Literacy rate by sex and age group - ENP-South countries"	"enps_educ_ltr"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	495
+"                            Public expenditure on education - ENP-South countries"	"enps_educ_figdp"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	52
+"                            Population (aged 20-24) who completed at least an upper secondary educational attainment level (ISCED 2011 level 3) by sex - ENP-South countries"	"enps_edat_lfse3"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	219
+"                            Population (aged 25 and over) by sex and educational attainment level - ENP-South countries"	"enps_edat_lfse4"	"dataset"	"12.05.2025"	"12.05.2025"	"2005"	"2023"	324
+"                            Unemployment rates by sex and age - ENP-South countries"	"enps_lfsa_urgan"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	1036
+"                            Gender gap for unemployment rate (aged 25-74) - ENP-South countries"	"enps_lfsa_gap"	"dataset"	"31.03.2026"	"05.03.2026"	"2005"	"2024"	114
+"                            Gender gap for long-term unemployment rate (aged 15-74) - ENP-South countries"	"enps_lfsa_gaplg"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	85
+"                            Long-term unemployment rates by sex – ENP-South countries"	"enps_lfsa_urgan2"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	256
+"                            Gini coefficient - ENP-South countries"	"enps_ilc_di12"	"dataset"	"05.03.2026"	"02.06.2025"	"2005"	"2023"	40
+"                            Poverty headcount ratio by sex (proportion of persons below the national poverty line) - ENP-South countries"	"enps_ilc_natln"	"dataset"	"05.03.2026"	"12.05.2025"	"2005"	"2023"	114
+"                            Population served by municipal waste - ENP-South countries"	"enps_env_wasacc"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2025"	42
+"                            Population connected to public water supply - ENP-South countries"	"enps_env_wat_cov"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2025"	98
+"                            Population connected to wastewater collection and treatment systems - ENP-South countries"	"enps_env_ww_con"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	140
+"                        Electricity and gas prices for households - ENP-South countries"	"enps_nrg_prchh"	"dataset"	"05.03.2026"	"05.03.2026"	"2005"	"2024"	96
+"                            Labour productivity in GDP (constant prices) per person employed - ENP-East countries"	"enpe_nama_10_lp"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	112
+"                            Gross domestic product at market prices - ENP-East countries"	"enpe_nama_10_gdp"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	457
+"                            Gross domestic product at market prices by expenditure - ENP-East countries"	"enpe_nama_10_gdp_ea"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	936
+"                            External balance of goods and services - ENP-East countries"	"enpe_nama_gdp_ext"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	176
+"                        Gross external debt of the whole economy, relative to exports of goods and services - ENP-East countries"	"enpe_bop_iip6_serv"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2025"	117
+"                            Population density on 1 January - ENP-East countries"	"enpe_demo_r_d3dens"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2025"	110
+"                            Public expenditure on education - ENP-East countries"	"enpe_educ_figdp"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	208
+"                            Population (aged 30-34) who completed tertiary or equivalent education - ENP-East countries"	"enpe_edat_lfse_03"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	70
+"                            Unemployment rates by sex and age - ENP-East countries"	"enpe_lfsa_urgan"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	933
+"                            Long-term unemployment rates by sex - ENP-East countries"	"enpe_lfsa_urgan2"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	339
+"                            Gini coefficient - ENP-East countries"	"enpe_ilc_di12"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	89
+"                            Proportion of persons at risk of relative poverty, before social transfers by sex - ENP-East countries"	"enpe_ilc_li09"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	119
+"                            Relative poverty threshold after social transfers, income per month - ENP-East countries"	"enpe_ilc_li01"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	109
+"                            Proportion of persons at risk of relative poverty (after transfers) - ENP-East countries"	"enpe_ilc_li09a"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	89
+"                            Social protection expenditure excluding administrative costs (including health expenditure) - % of GDP - ENP-East countries"	"enpe_spr_exp"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	69
+"                            Health care expenditure - % of GDP - ENP-East countries"	"enpe_hlth_exp"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2023"	64
+"                    Share of imports and exports in EU27 trade - ENP-East countries"	"enpe_ext_intro"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2025"	192
+"                        Persons served by municipal waste collection - % of population - ENP-East countries"	"enpe_env_wasacc"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	63
+"                        Population connected to public water supply - ENP-East countries"	"enpe_env_wat_cov"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	59
+"                        Electricity and gas prices for households - ENP-East countries"	"enpe_nrg_prchh"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	144
+"                        Percentage of households having internet access at home - ENP-East countries"	"enpe_isoc_ci_in_h"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2025"	107
+"                        Frequency of internet use by individuals (aged 16-74) - ENP-East countries"	"enpe_isoc_ci_ifp_fu"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2025"	162
+"                        Internet penetration by type of internet - per 100 persons - ENP-East countries"	"enpe_isoc_ci_it_h"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2024"	84
+"                        Enterprises with internet access - % of total enteprises - ENP-East countries"	"enpe_isoc_ci_in_ens"	"dataset"	"03.02.2026"	"26.11.2026"	"2005"	"2025"	57
+"                    Gross domestic product (GDP) and main components (output, expenditure and income) - annual data"	"nama_10_gdp"	"dataset"	"27.11.2026"	"20.10.2026"	"1975"	"2025"	1088100
+"                    Exports and imports by counterpart area - annual data"	"nama_10_exi"	"dataset"	"30.11.2026"	"20.10.2026"	"1975"	"2025"	88990
+"                    Gross domestic product (GDP) and main components per capita - annual data"	"nama_10_pc"	"dataset"	"27.11.2026"	"20.10.2026"	"1975"	"2025"	140541
+"                    Population and employment - national accounts - annual data"	"nama_10_pe"	"dataset"	"27.11.2026"	"20.10.2026"	"1975"	"2025"	16889
+"                        Gross domestic product (GDP) at current market prices by NUTS 2 region"	"nama_10r_2gdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	75931
+"                        Gross domestic product (GDP) at current market prices by NUTS 3 region"	"nama_10r_3gdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	296322
+"                        Gross domestic product (GDP) and Gross value added (GVA) in volume by NUTS 2 region"	"nama_10r_2gvagr"	"dataset"	"23.03.2026"	"10.02.2026"	"2000"	"2024"	39980
+"                        Average annual population to calculate regional GDP data (thousand persons) by NUTS 3 region"	"nama_10r_3popgdp"	"dataset"	"10.02.2026"	"10.02.2026"	"2000"	"2024"	42409
+"                    Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data"	"namq_10_gdp"	"dataset"	"30.11.2026"	"29.10.2026"	"1978-Q1"	"2026-Q3"	8417851
+"                    Exports and imports by counterpart area - quarterly data"	"namq_10_exi"	"dataset"	"30.11.2026"	"30.10.2026"	"1978-Q1"	"2026-Q3"	753470
+"                    Gross domestic product (GDP) and main components per capita - quarterly data"	"namq_10_pc"	"dataset"	"30.11.2026"	"30.10.2026"	"1980-Q1"	"2026-Q3"	399166
+"                    Population and employment - national accounts - quarterly data"	"namq_10_pe"	"dataset"	"30.11.2026"	"20.10.2026"	"1980-Q1"	"2026-Q3"	173768
+"                        Exports by industry (FIGARO application)"	"naio_10_fgte"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1803255
+"                        Domestic value added in exports - EU perspective (FIGARO application)"	"naio_10_fgde"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	21460320
+"                        Domestic value added in exports - EU country perspective (FIGARO application)"	"naio_10_fgdm"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682835
+"                        Foreign value added in exports by exporting country and importing country - EU perspective (FIGARO application)"	"naio_10_fgfeie"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	776160
+"                        Foreign value added in exports by country of origin and importing country - EU perspective (FIGARO application)"	"naio_10_fgfoie"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	656640
+"                        Foreign value added in exports by country of origin and exporting country - EU perspective (FIGARO application)"	"naio_10_fgfoee"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	776160
+"                        Foreign value added in exports by exporting country and importing country - EU country perspective (FIGARO application)"	"naio_10_fgfeim"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	5004795
+"                        Foreign value added in exports by country of origin and importing country - EU country perspective (FIGARO application)"	"naio_10_fgfoim"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	3202260
+"                        Foreign value added in exports by country of origin and exporting country - EU country perspective (FIGARO application)"	"naio_10_fgfoem"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	5004795
+"                        Domestic employment in exports - EU perspective (FIGARO application)"	"naio_10_fgdee"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	21460320
+"                        Domestic employment in exports - EU country perspective (FIGARO application)"	"naio_10_fgdem"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1682835
+"                        Greenhouse gas emission footprints (in CO2 equivalent, FIGARO application)"	"env_ac_ghgfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Carbon dioxide emission footprints (FIGARO application)"	"env_ac_co2fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Methane emission footprints (CH4 in CO2 equivalent, FIGARO application)"	"env_ac_ch4fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Nitrous oxide emission footprints (N2O in CO2 equivalent, FIGARO application)"	"env_ac_n2ofp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Hydrofluorocarbon emission footprints (HFC in CO2 equivalent, FIGARO application)"	"env_ac_hfcfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Perfluorocarbon emission footprints (PFC in CO2 equivalent, FIGARO application)"	"env_ac_pfcfp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                        Nitrogen trifluoride and sulphur hexafluoride emission footprints (NF3-SF6 in CO2 equivalent, FIGARO application)"	"env_ac_nf3sf6fp"	"dataset"	"30.10.2026"	"30.10.2026"	"2010"	"2024"	19233000
+"                    GDP and main aggregates - international data cooperation - annual data"	"naida_10_gdp"	"dataset"	"27.11.2026"	"25.06.2026"	"1975"	"2025"	324318
+"                    Employment and population - international data cooperation - annual data"	"naida_10_pe"	"dataset"	"27.11.2026"	"30.04.2026"	"1975"	"2025"	19302
+"                    GDP and main aggregates - international data cooperation - quarterly data"	"naidq_10_gdp"	"dataset"	"26.11.2026"	"28.10.2026"	"1975-Q1"	"2026-Q3"	1256785
+"                    Employment and population - international data cooperation - quarterly data"	"naidq_10_pe"	"dataset"	"26.11.2026"	"22.10.2026"	"1975-Q1"	"2026-Q3"	72502
+"                        Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - contributions to euro area annual inflation"	"prc_hicp_ctr"	"dataset"	"18.11.2026"	"18.11.2026"	"2002-01"	"2026-10"	88120
+"                    HICP - contributions to EA annual inflation (in percentage points) (2002-2025)"	"prc_hicp_ctrb"	"dataset"	"06.02.2026"	"19.01.2026"	"2002-01"	"2025-12"	65916
+"                GDP weights used in the calculation of the global specific indicator"	"prc_rem_gdp"	"dataset"	"06.11.2026"	"06.11.2026"	"2014-S2"	"2026-S2"	427
+"                Main Balance of Payments and International Investment Position items as share of GDP (BPM6)"	"bop_gdp6_q"	"dataset"	"29.10.2026"	"02.10.2026"	"1991"	"2026-Q2"	598794
+"                EU direct investments indicators in % of GDP, impact indicators and rate of return on direct investment (BPM6)"	"bop_fdi6_ind"	"dataset"	"18.11.2026"	"05.11.2026"	"2007"	"2025"	12796
+"                    Population by age and NUTS 2 region"	"cens_21agr2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	171651
+"                    Population by country of citizenship, age groups and NUTS 3 region"	"cens_21ctz_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	31169981
+"                    Population by groups of country of citizenship, age groups, groups of current activity status and NUTS 2 region"	"cens_21ctza_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	1574861
+"                    Population by groups of country of citizenship, age groups, occupation and NUTS 2 region"	"cens_21ctzo_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3372814
+"                    Population by country of citizenship, age groups, family status and NUTS 3 region"	"cens_21ctzf_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	5931246
+"                    Population by country of citizenship, age groups, household status and NUTS 2 region"	"cens_21ctzhs_r2"	"dataset"	"21.05.2025"	"14.10.2026"	"2021"	"2021"	2097665
+"                    Population by country of citizenship, age groups, type of housing arrangements and NUTS 3 region"	"cens_21ctzha_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3670227
+"                    Population by country of birth, age groups and NUTS 3 region"	"cens_21cob_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	34416168
+"                    Population by groups of country of birth, age groups, groups of current activity status and NUTS 2 region"	"cens_21coba_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	1576035
+"                    Population by groups of country of birth, age groups, occupation and NUTS 2 region"	"cens_21cobo_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3379603
+"                    Population by country of birth, age groups, education and NUTS 2 region"	"cens_21cobe_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3132173
+"                    Population by country of birth, age groups, household status and NUTS 3 region"	"cens_21cobhs_r3"	"dataset"	"21.05.2025"	"14.10.2026"	"2021"	"2021"	7912772
+"                    Population by country of birth, age groups, type of housing arrangements and NUTS 3 region"	"cens_21cobha_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3671639
+"                    Population by age and marital status"	"cens_21m"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	95975
+"                    Population by marital status, broad age groups and NUTS 3 region"	"cens_21m_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	212370
+"                    Population by marital status and household status"	"cens_21mh"	"dataset"	"21.05.2025"	"14.10.2026"	"2021"	"2021"	7512
+"                    Population by marital status, age groups, educational attainment level and NUTS 2 region"	"cens_21me_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	2685680
+"                    Population by family status, broad age groups and NUTS 3 region"	"cens_21f_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	424168
+"                    Population by family status, age groups, educational attainment level and NUTS 2 region"	"cens_21fe_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	2687410
+"                    Population by household status, age groups, educational attainment level and NUTS 2 region"	"cens_21he_r2"	"dataset"	"21.05.2025"	"14.10.2026"	"2021"	"2021"	4325195
+"                    Population by size of the locality, age groups and NUTS 3 region"	"cens_21l_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	1982428
+"                    Population by size of the locality, housing arrangements and NUTS 3 region"	"cens_21lha_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	424891
+"                    Population by groups of current activity status, age groups and household status"	"cens_21ah"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	47269
+"                    Population by current activity status, age and NUTS 2 region"	"cens_21a_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	1715762
+"                    Population by groups of current activity status, age groups, educational attainment level and NUTS 2 region"	"cens_21ae_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	2693661
+"                    Population by groups of current activity status, age groups, legal marital status and NUTS 2 region"	"cens_21am_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	1351460
+"                    Population by status in employment, age groups, occupation and NUTS 2 region"	"cens_21empo_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3387281
+"                    Population by status in employment, age groups, economic activity (NACE Rev.2) and NUTS 2 region"	"cens_21empn_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3414350
+"                    Population by status in employment, age groups and location of place of work"	"cens_21empl"	"dataset"	"22.09.2025"	"21.05.2025"	"2021"	"2021"	112796
+"                    Population by location of place of work, age groups, occupation and NUTS 2 region"	"cens_21loc_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	2909577
+"                    Population by location of place of work, age groups, educational attainment level and NUTS 2 region"	"cens_21le_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	2702597
+"                    Population by year of arrival in the country, education and NUTS 2 region"	"cens_21are_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	478325
+"                    Population by year of arrival in the country, groups of current activity status and NUTS 2 region"	"cens_21ara_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	241460
+"                    Population by year of arrival in the country, country of birth, occupation and NUTS 2 region"	"cens_21arco_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	1559605
+"                    Population by year of arrival in the country since 2010, age groups, groups of country of birth and NUTS 3 region"	"cens_21argc_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	3958020
+"                    Population by year of arrival in the country, age groups, family status and NUTS 3 region"	"cens_21arf_r3"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	4591462
+"                    Population by residence one year prior to census, age groups, occupation and NUTS 2 region"	"cens_21reso_r2"	"dataset"	"21.05.2025"	"21.05.2025"	"2021"	"2021"	4342207
+"                    Population by residence one year prior to census, age groups, household status and NUTS 2 region"	"cens_21resh_r2"	"dataset"	"21.05.2025"	"14.10.2026"	"2021"	"2021"	2702683
+"                    Population with Ukrainian citizenship by 5-year age group"	"cens_21ua_a5"	"dataset"	"07.03.2023"	"07.03.2023"	"2021"	"2021"	873
+"                    Population with Ukrainian citizenship by 5-year age group and NUTS 3 region"	"cens_21ua_a5r3"	"dataset"	"13.03.2023"	"13.03.2023"	"2021"	"2021"	20511
+"                    Population with Ukrainian citizenship by age"	"cens_21ua_a"	"dataset"	"13.03.2023"	"13.03.2023"	"2021"	"2021"	1962
+"                    Population with Ukrainian citizenship by age and NUTS 3 region"	"cens_21ua_ar3"	"dataset"	"13.03.2023"	"13.03.2023"	"2021"	"2021"	54936
+"                    Population with Ukrainian citizenship by 5-year age group and marital status"	"cens_21ua_ms"	"dataset"	"07.07.2022"	"07.07.2022"	"2021"	"2021"	2031
+"                    Population with Ukrainian citizenship by 5-year age group, marital status and NUTS 3 region"	"cens_21ua_msr3"	"dataset"	"07.07.2022"	"07.07.2022"	"2021"	"2021"	34680
+"                    Population with Ukrainian citizenship by 5-year age group and year of arrival in the country"	"cens_21ua_yae"	"dataset"	"12.10.2022"	"12.10.2022"	"2021"	"2021"	3420
+"                    Population by age, sex and degree of urbanisation"	"cens_21urb01"	"dataset"	"29.01.2026"	"29.01.2026"	"2021"	"2021"	10534
+"                        Population by single year of age and NUTS 3 region"	"cens_11ag_r3"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	722521
+"                        Population by marital status and NUTS 3 region"	"cens_11ms_r3"	"dataset"	"01.04.2019"	"10.01.2024"	"2011"	"2011"	1391604
+"                        Population by family status and NUTS 3 region"	"cens_11fs_r3"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	1409421
+"                        Population by current activity status, educational attainment level and NUTS 2 region"	"cens_11aed_r2"	"dataset"	"01.04.2019"	"10.01.2024"	"2011"	"2011"	2425928
+"                        Population by current activity status, occupation and NUTS 2 region"	"cens_11ao_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	3140674
+"                        Population by current activity status, NACE Rev. 2 activity and NUTS 2 region"	"cens_11an_r2"	"dataset"	"23.07.2015"	"31.01.2024"	"2011"	"2011"	3110101
+"                        Population by status in employment, occupation and NUTS 2 region"	"cens_11empo_r2"	"dataset"	"01.04.2019"	"10.01.2024"	"2011"	"2011"	3636204
+"                        Population by status in employment, NACE Rev. 2 activity and NUTS 2 region"	"cens_11empn_r2"	"dataset"	"22.07.2015"	"31.01.2024"	"2011"	"2011"	3694015
+"                        Population by country of citizenship at national level"	"cens_11ctz_n"	"dataset"	"26.08.2015"	"25.04.2024"	"2011"	"2011"	584812
+"                        Population by group of citizenship, occupation and NUTS 2 region"	"cens_11ctzo_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	749466
+"                        Population by country of birth at national level"	"cens_11cob_n"	"dataset"	"26.08.2015"	"25.04.2024"	"2011"	"2011"	577992
+"                        Population by group of country of birth, educational attainment level and NUTS 2 region"	"cens_11cobe_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	703304
+"                        Population by group of country of birth, current activity status and NUTS 2 region"	"cens_11coba_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	423244
+"                        Population by group of country of birth, occupation and NUTS 2 region"	"cens_11cobo_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	744376
+"                        Population by period of arrival in the country, country of birth and NUTS 2 region"	"cens_11arco_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	111558
+"                    Population by housing arrangement and NUTS 2 region"	"cens_11hou_r2"	"dataset"	"26.08.2015"	"10.01.2024"	"2011"	"2011"	76991
+"                    Population by sex and age"	"cens_hnmga"	"dataset"	"25.04.2014"	"21.12.2023"	"1981"	"2001"	3870
+"                    Population by sex, age and educational attainment level"	"cens_hnelev"	"dataset"	"25.04.2014"	"21.12.2023"	"1991"	"2001"	9678
+"                    Population by sex, age and current activity status"	"cens_hncas"	"dataset"	"25.04.2014"	"21.12.2023"	"1991"	"2001"	10591
+"                    Population by sex, age and citizenship"	"cens_hnctz"	"dataset"	"25.04.2014"	"21.12.2023"	"1991"	"2001"	10647
+"                    Employed population by sex and occupation"	"cens_hnaisco"	"dataset"	"25.04.2014"	"21.12.2023"	"1991"	"2001"	1216
+"                        Population by sex, age group and country of citizenship"	"cens_01nsctz"	"dataset"	"09.07.2015"	"25.04.2024"	"2001"	"2001"	239291
+"                        Population by sex, age group and country of birth"	"cens_01nscbirth"	"dataset"	"27.03.2009"	"25.04.2024"	"2001"	"2001"	282311
+"                        Population by sex, age group, citizenship and place of residence one year prior to the census"	"cens_01nsres"	"dataset"	"27.03.2009"	"23.02.2024"	"2001"	"2001"	311870
+"                        Population by sex, age and current activity status"	"cens_01napop"	"dataset"	"09.07.2015"	"03.01.2024"	"2001"	"2001"	32155
+"                        Population by sex, citizenship and current activity status"	"cens_01nactz"	"dataset"	"27.03.2009"	"11.10.2024"	"2001"	"2001"	8020
+"                        Female population aged 15 and over by household composition, age group, age of the youngest child and current activity status"	"cens_01naagchi"	"dataset"	"27.03.2009"	"02.05.2026"	"2001"	"2001"	69310
+"                        Population by sex, age group, citizenship and educational attainment level"	"cens_01nelev"	"dataset"	"27.03.2009"	"14.10.2024"	"2001"	"2001"	391465
+"                        Population aged 15-74 by sex, age group, current activity status and educational attainment level"	"cens_01news"	"dataset"	"27.03.2009"	"14.10.2024"	"2001"	"2001"	23597
+"                        Population aged 15-74 by sex, age group, educational attainment level and occupation (ISCO 1988)"	"cens_01neisco"	"dataset"	"27.03.2009"	"14.10.2024"	"2001"	"2001"	53250
+"                        Population by sex, age and household status"	"cens_01nhtype"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	77666
+"                        Population aged 15 and over, living in private households, by sex, age group, family status and current activity status"	"cens_01nhfst"	"dataset"	"10.08.2011"	"03.01.2024"	"2001"	"2001"	30848
+"                        Population by sex, age group and family situation (household status)"	"cens_01nhhst"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	2780
+"                        Population in private households by sex, age group, citizenship and size of household"	"cens_01nhsize"	"dataset"	"11.08.2011"	"03.01.2024"	"2001"	"2001"	25725
+"                        Population by sex, citizenship, family status and type of housing"	"cens_01nhfstctz"	"dataset"	"27.03.2009"	"23.05.2024"	"2001"	"2001"	7278
+"                        Population by sex, citizenship and NUTS 3 region"	"cens_01rsctz"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	77613
+"                        Population by sex, age group, current activity status and NUTS 3 region"	"cens_01rapop"	"dataset"	"27.03.2009"	"11.10.2024"	"2001"	"2001"	555759
+"                        Total and active population by sex, age, employment status, residence one year prior to the census and NUTS 3 region"	"cens_01ramigr"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	1482371
+"                        Population by sex, age group, educational attainment level, current activity status and NUTS 3 region"	"cens_01rews"	"dataset"	"27.03.2009"	"14.10.2024"	"2001"	"2001"	210708
+"                        Population by sex, age group, household status and NUTS 3 region"	"cens_01rhtype"	"dataset"	"27.03.2009"	"03.01.2024"	"2001"	"2001"	354029
+"                        Population by sex, age group, size of household and NUTS 3 region"	"cens_01rhsize"	"dataset"	"09.02.2011"	"03.01.2024"	"2001"	"2001"	288476
+"                    Population by sex, age and marital status"	"cens_91smsta"	"dataset"	"13.04.2010"	"03.01.2024"	"1991"	"1991"	32858
+"                    Population by sex, age group and citizenship"	"cens_91sctz"	"dataset"	"11.01.2010"	"03.01.2024"	"1991"	"1991"	64102
+"                    Population by sex and year of birth"	"cens_91sbirth"	"dataset"	"18.01.2010"	"03.01.2024"	"1991"	"1991"	7936
+"                    Active population by citizenship and age group"	"cens_91actz"	"dataset"	"11.01.2010"	"03.01.2024"	"1991"	"1991"	22920
+"                    Active population by sex and age"	"cens_91aage"	"dataset"	"27.03.2009"	"03.01.2024"	"1991"	"1991"	3753
+"                    Female active population by age and marital status"	"cens_91amsta"	"dataset"	"27.03.2009"	"03.01.2024"	"1991"	"1991"	1449
+"                    Active population by sex, age groups and working status"	"cens_91awsta"	"dataset"	"27.03.2009"	"03.01.2024"	"1991"	"1991"	4175
+"                    Active population by sex, by age group and educational attainment level"	"cens_91eact"	"dataset"	"27.03.2009"	"03.01.2024"	"1991"	"1991"	3995
+"                    Inactive population by sex, age group and educational attainment level"	"cens_91einact"	"dataset"	"27.03.2009"	"03.01.2024"	"1991"	"1991"	4046
+"                Population change - Demographic balance and crude rates at national level"	"demo_gind"	"dataset"	"27.10.2026"	"26.11.2026"	"1960"	"2026"	64769
+"                Population change - Demographic balance and crude rates at regional level (NUTS 3) "	"demo_r_gind3"	"dataset"	"21.07.2026"	"22.06.2026"	"2000"	"2026"	490793
+"                Population structure indicators at national level"	"demo_pjanind"	"dataset"	"19.11.2026"	"26.11.2026"	"1960"	"2025"	120558
+"                Population structure indicators by NUTS 2 region"	"demo_r_pjanind2"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	747082
+"                Population structure indicators by NUTS 3 region"	"demo_r_pjanind3"	"dataset"	"19.11.2026"	"20.01.2026"	"2014"	"2025"	1177511
+"                Population density by NUTS 3 region"	"demo_r_d3dens"	"dataset"	"25.02.2026"	"25.02.2026"	"1990"	"2024"	57129
+"                Population on 1 January by age and sex"	"demo_pjan"	"dataset"	"19.11.2026"	"26.11.2026"	"1960"	"2025"	743200
+"                Population on 1 January by age group and sex"	"demo_pjangroup"	"dataset"	"19.11.2026"	"26.11.2026"	"1960"	"2025"	167003
+"                Population on 1 January by broad age group and sex"	"demo_pjanbroad"	"dataset"	"19.11.2026"	"26.11.2026"	"1960"	"2025"	39310
+"                Population on 1 January by age, sex and educational attainment level"	"demo_pjanedu"	"dataset"	"19.11.2026"	"26.11.2026"	"2007"	"2025"	284125
+"                Population on 1 January by age, sex and legal marital status"	"demo_pjanmarsta"	"dataset"	"19.11.2026"	"26.11.2026"	"1960"	"2025"	1158139
+"                Population on 1 January by age, sex and broad group of citizenship"	"migr_pop2ctz"	"dataset"	"19.11.2026"	"26.11.2026"	"1998"	"2025"	715375
+"                Population on 1 January by age group, sex and citizenship"	"migr_pop1ctz"	"dataset"	"26.11.2026"	"26.11.2026"	"1998"	"2025"	8832003
+"                Population on 1 January by age group, sex and country of birth"	"migr_pop3ctb"	"dataset"	"26.11.2026"	"26.11.2026"	"1998"	"2025"	7087219
+"                Population on 1 January by age, sex and group of country of birth"	"migr_pop4ctb"	"dataset"	"19.11.2026"	"26.11.2026"	"1998"	"2025"	692464
+"                Population on 1 January by sex, citizenship and group of country of birth"	"migr_pop5ctz"	"dataset"	"26.11.2026"	"25.11.2026"	"2009"	"2025"	388222
+"                Population on 1 January by sex, country of birth and group of citizenship"	"migr_pop6ctb"	"dataset"	"26.11.2026"	"25.11.2026"	"2009"	"2025"	380843
+"                Population on 1 January by age group, sex and level of human development of the country of citizenship"	"migr_pop7ctz"	"dataset"	"19.11.2026"	"26.11.2026"	"2014"	"2025"	423141
+"                Population on 1 January by age group, sex and level of human development of the country of birth"	"migr_pop8ctb"	"dataset"	"19.11.2026"	"26.11.2026"	"2014"	"2025"	378085
+"                Usually resident population on 1 January"	"demo_urespop"	"dataset"	"07.10.2026"	"07.10.2026"	"2014"	"2026"	387
+"                Population on 1 January by age, sex and NUTS 2 region"	"demo_r_d2jan"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	4671284
+"                Population on 1 January by age group, sex and NUTS 2 region"	"demo_r_pjangroup"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	1031128
+"                Population on 1 January by age group, sex and NUTS 3 region"	"demo_r_pjangrp3"	"dataset"	"19.11.2026"	"20.01.2026"	"2014"	"2025"	1536608
+"                Population on 1 January by broad age group, sex and NUTS 3 region"	"demo_r_pjanaggr3"	"dataset"	"19.11.2026"	"10.08.2026"	"1990"	"2025"	735643
+"                Excess mortality by month"	"demo_mexrt"	"dataset"	"16.09.2026"	"16.09.2026"	"2020-01"	"2026-06"	2494
+"                Life expectancy by age and sex"	"demo_mlexpec"	"dataset"	"13.11.2026"	"26.11.2026"	"1960"	"2024"	522120
+"                Life expectancy by age, sex and educational attainment level"	"demo_mlexpecedu"	"dataset"	"08.02.2023"	"03.01.2024"	"2007"	"2017"	178536
+"                Infant mortality rates"	"demo_minfind"	"dataset"	"13.11.2026"	"26.11.2026"	"1960"	"2024"	11089
+"                Infant mortality"	"demo_minf"	"dataset"	"23.09.2026"	"26.11.2026"	"1960"	"2024"	11302
+"                Infant mortality by age and sex"	"demo_minfs"	"dataset"	"23.09.2026"	"26.11.2026"	"2007"	"2024"	12479
+"                Infant mortality by mother's educational attainment level (ISCED11f) and father's educational attainment level (ISCED11)"	"demo_minfedu"	"dataset"	"23.09.2026"	"26.11.2026"	"2013"	"2024"	2616
+"                Life expectancy by age, sex and NUTS 2 region"	"demo_r_mlifexp"	"dataset"	"13.11.2026"	"13.03.2026"	"1990"	"2024"	3592013
+"                Infant mortality rates by NUTS 2 region"	"demo_r_minfind"	"dataset"	"13.11.2026"	"07.10.2026"	"1990"	"2024"	13589
+"                Infant mortality by NUTS 2 region"	"demo_r_minf"	"dataset"	"15.07.2026"	"24.02.2026"	"1990"	"2024"	12737
+"                Population on 1st January by age, sex and type of projection"	"proj_25np"	"dataset"	"11.06.2026"	"11.06.2026"	"2025"	"2100"	5617920
+"                Assumptions for mortality rates by age, sex and type of projection"	"proj_25naasmr"	"dataset"	"11.06.2026"	"11.06.2026"	"2025"	"2100"	921120
+"                Projected life expectancy by age, sex and type of projection"	"proj_25nalexp"	"dataset"	"11.06.2026"	"11.06.2026"	"2025"	"2100"	921120
+"                Population on 1st January by age group, sex, type of projection and NUTS 3 region"	"proj_25rp5"	"dataset"	"26.10.2026"	"26.10.2026"	"2025"	"2100"	10401120
+"                Projected life expectancy at birth, by sex, type of projection and NUTS 3 region (5-year averages)"	"proj_25ralexp"	"dataset"	"26.10.2026"	"26.10.2026"	"2025"	"2095"	69900
+"                Population structure indicators by type of projection and NUTS3 region"	"proj_25rpind"	"dataset"	"26.10.2026"	"26.10.2026"	"2025"	"2100"	1789440
+"                Population on 1st January by age, sex and type of projection"	"proj_23np"	"dataset"	"12.05.2026"	"12.05.2026"	"2022"	"2100"	5161860
+"                Assumptions for mortality rates by age, sex and type of projection"	"proj_23naasmr"	"dataset"	"24.05.2023"	"03.01.2024"	"2022"	"2100"	957480
+"                Projected life expectancy by age (in completed years), sex and type of projection"	"proj_23nalexp"	"dataset"	"24.05.2023"	"03.01.2024"	"2022"	"2100"	957480
+"                Short-term population projections (2023-2050)"	"proj_stp24"	"dataset"	"07.05.2026"	"07.05.2026"	"2023"	"2050"	13608
+"                Short-term population projections (2024-2050)"	"proj_stp25"	"dataset"	"07.05.2026"	"07.05.2026"	"2024"	"2050"	13122
+"                Population on 1st January by age, sex and type of projection"	"proj_19np"	"dataset"	"04.05.2026"	"04.05.2026"	"2019"	"2100"	5369688
+"                Projected life expectancy by age (in completed years), sex and type of projection"	"proj_19nalexp"	"dataset"	"14.01.2021"	"03.01.2024"	"2019"	"2100"	810324
+"                Short-term update of the projected population (2022-2032)"	"proj_stp22"	"dataset"	"06.05.2026"	"06.05.2026"	"2019"	"2032"	4509
+"                Population on 1st January by age, sex, type of projection and NUTS 3 region"	"proj_19rp3"	"dataset"	"23.04.2021"	"10.01.2024"	"2019"	"2100"	91535616
+"                Projected life expectancy by age (reached during the year), sex, type of projection and NUTS 3 region"	"proj_19ralexp3"	"dataset"	"09.03.2021"	"10.01.2024"	"2019"	"2100"	20141824
+"                    Proportion of population by age group, sex and citizenship"	"demo_poppcctz"	"dataset"	"19.11.2026"	"03.03.2026"	"2021"	"2025"	77931
