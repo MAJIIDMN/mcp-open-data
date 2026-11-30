@@ -99,3 +99,12 @@ async def test_openai_compat_agent_gives_up_after_max_steps(session):
 def test_extract_answer():
     assert extract_answer("thinking\nANSWER: 42.5") == "42.5"
     assert extract_answer("just text") == "just text"
+
+
+async def test_openai_compat_system_prompt_comes_from_params(session):
+    fake = FakeChat([NS(content="ANSWER: x", tool_calls=None)])
+    agent = AGENTS.create(
+        {"impl": "openai_compat", "model": "m", "system_prompt": "Open data. ANSWER: <v>"}, client=fake
+    )
+    await agent.run(Task(id="t", question="?", expected="x"), session)
+    assert fake.requests[0]["messages"][0]["content"] == "Open data. ANSWER: <v>"

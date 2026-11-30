@@ -16,7 +16,7 @@ from mcpkit.registry import AGENTS
 from mcpkit.schemas import Task, Trajectory
 
 SYSTEM = (
-    "You answer questions about open data by calling the provided tools. Use the tools; do not answer "
+    "You answer questions by calling the provided tools. Use the tools; do not answer "
     "from memory. When you are done, end with one line 'ANSWER: <value>' holding only the answer "
     "(a code, a name, or a number)."
 )
@@ -27,6 +27,7 @@ class OpenAICompatParams(BaseModel):
     model: str | None = Field(None, description="Defaults to MCPKIT_LLM_MODEL.")
     max_steps: int = Field(8, ge=1, le=30)
     temperature: float = 0.0
+    system_prompt: str = Field(SYSTEM, description="Must keep the 'ANSWER: <value>' instruction.")
 
 
 def extract_answer(text: str) -> str:
@@ -62,7 +63,7 @@ class OpenAICompatAgent:
     async def run(self, task: Task, session: ToolSession) -> Trajectory:
         tools = tool_specs(await session.list_tools())
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": self.params.system_prompt},
             {"role": "user", "content": task.question},
         ]
         for _ in range(self.params.max_steps):
