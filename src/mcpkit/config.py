@@ -56,6 +56,7 @@ class ServerConfig(BaseModel):
     toolsets: list[Spec] = Field(default_factory=list)
     http: HttpConfig = HttpConfig()
     output_token_budget: int = Field(6000, ge=200, description="Estimated tokens per tool result.")
+    log_level: str = Field("WARNING", description="Server log level; logs go to stderr.")
 
     @field_validator("plugins")
     @classmethod
@@ -90,4 +91,10 @@ def read_yaml(path: str | Path, _seen: frozenset[Path] = frozenset()) -> dict[st
 
 
 def load_config(path: str | Path) -> ServerConfig:
-    return ServerConfig.model_validate(read_yaml(path))
+    path = Path(path)
+    config = ServerConfig.model_validate(read_yaml(path))
+    fixtures = config.http.fixtures_dir
+    if fixtures and not Path(fixtures).is_absolute() and not Path(fixtures).exists():
+        # Relative fixture paths in a config file are relative to the repository root it lives under.
+        config.http.fixtures_dir = str(path.resolve().parent.parent / fixtures)
+    return config

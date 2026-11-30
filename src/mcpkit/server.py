@@ -77,6 +77,7 @@ def build_server(
         instructions=config.instructions or None,
         version=mcpkit.__version__,
         lifespan=lifespan,
+        log_level=config.log_level,
     )
     for toolset in toolsets:
         toolset.register(server, ctx)
