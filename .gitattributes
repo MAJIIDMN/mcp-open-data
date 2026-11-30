@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.{png,jpg,gif,ico,pdf} binary
+uv.lock -diff linguist-generated=true

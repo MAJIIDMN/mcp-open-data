@@ -1,0 +1,60 @@
+[project]
+name = "mcp-open-data"
+version = "0.1.0"
+description = "MCP server for World Bank and Eurostat open data, built on the reusable mcpkit toolkit"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "MAJIIDMN" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "open-data", "world-bank", "eurostat", "llm", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx2>=2.16",
+    "hishel[async,httpx2]>=2.0",
+    "stamina>=26.2",
+    "aiolimiter>=1.3",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.16",
+    "pyyaml>=6.0",
+    "typer>=0.29",
+    "platformdirs>=4.3",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=3.60"]
+
+[project.scripts]
+mcp-open-data = "mcp_open_data.cli:main"
+mcpkit = "mcpkit.cli:app"
+
+[project.urls]
+Repository = "https://github.com/MAJIIDMN/mcp-open-data"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "anyio>=4.16", "ruff>=0.17", "pre-commit>=4.0"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpkit", "src/mcp_open_data"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not live'"
+markers = ["live: calls the real upstream APIs (run with -m live)"]
