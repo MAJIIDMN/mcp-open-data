@@ -14,7 +14,8 @@ from mcpkit.config import load_config
 
 ROOT = Path(__file__).resolve().parents[2]
 OFFLINE = ROOT / "configs" / "offline.yaml"
-runner = CliRunner()
+# CI sets FORCE_COLOR and GITHUB_ACTIONS; Rich then colours and wraps the error text.
+runner = CliRunner(env={"FORCE_COLOR": None, "GITHUB_ACTIONS": None, "NO_COLOR": "1", "COLUMNS": "200"})
 
 
 def test_packaged_config_matches_configs_default():
