@@ -1,46 +1,11 @@
-import httpx2
 import pytest
 from mcp import Client
-from mcp.server import MCPServer
-from pydantic import BaseModel
 
 from mcpkit.config import HttpConfig, ServerConfig
-from mcpkit.errors import InputError
-from mcpkit.registry import TOOLSETS, NoParams
-from mcpkit.server import READ_ONLY, ToolContext, build_server, run
+from mcpkit.server import build_server, run
+from tests.echo_toolset import echo_transport
 
 pytestmark = pytest.mark.anyio
-HOST = "api.example.org"
-
-
-class Echo(BaseModel):
-    value: str
-    requests: int
-
-
-class EchoToolSet:
-    name = "echo"
-    hosts = frozenset({HOST})
-
-    def register(self, server: MCPServer, ctx: ToolContext) -> None:
-        async def echo_fetch(word: str) -> Echo:
-            """Fetch a word back from the test upstream."""
-            if not word:
-                raise InputError("word must not be empty; pass e.g. 'hello'.")
-            data = await ctx.http.get_json(f"https://{HOST}/echo", {"w": word})
-            return Echo(value=data["w"], requests=ctx.http.requests_sent)
-
-        server.add_tool(echo_fetch, annotations=READ_ONLY)
-
-
-@pytest.fixture(scope="module", autouse=True)
-def _echo_toolset():
-    if "echo" not in TOOLSETS._entries:
-        TOOLSETS.register("echo", params=NoParams)(lambda params: EchoToolSet())
-
-
-def echo_transport():
-    return httpx2.MockTransport(lambda r: httpx2.Response(200, json={"w": r.url.params["w"]}))
 
 
 def config(**kw) -> ServerConfig:
