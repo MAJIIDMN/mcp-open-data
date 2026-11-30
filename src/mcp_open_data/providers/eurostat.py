@@ -124,5 +124,5 @@ class Eurostat:
     def _too_large(code: str) -> str:
         return (
             f"The {code} selection is too large for a synchronous answer. Add filters (for example geo and "
-            "unit) or use last_periods, then call again."
+            "unit) and a time limit, then call again."
         )

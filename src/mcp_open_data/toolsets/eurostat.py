@@ -21,6 +21,12 @@ DatasetCode = Annotated[
         description="Eurostat dataset code from eurostat_search_datasets, e.g. 'nama_10_pc'.",
     ),
 ]
+Filters = Annotated[
+    dict[str, Annotated[list[str], Field(min_length=1, max_length=50)]],
+    Field(
+        max_length=10, description="Dimension -> codes, e.g. {'geo': ['DE', 'FR'], 'unit': ['CP_EUR_HAB']}."
+    ),
+]
 Period = Annotated[
     str | None, Field(max_length=10, description="Time period, e.g. '2015', '2020-Q1' or '2021-03'.")
 ]
@@ -99,9 +105,15 @@ class EurostatToolSet:
         async def eurostat_describe_dataset(
             code: DatasetCode,
             max_codes_per_dimension: Annotated[int, Field(ge=1, le=200)] = 40,
+            filters: Annotated[
+                Filters | None, Field(description="Optional; narrows a dataset too large to describe whole.")
+            ] = None,
         ) -> DatasetStructure:
-            """List a dataset's dimensions and their codes, needed to build filters for eurostat_get_data."""
-            ds = await es.dataset(code, last_periods=1)
+            """List a dataset's dimensions and their codes, needed to build filters for eurostat_get_data.
+
+            If the dataset is too large, call again with a filter such as {'geo': ['DE']}.
+            """
+            ds = await es.dataset(code, filters, last_periods=1)
             dims = [
                 DimensionInfo(
                     id=d.id,
@@ -122,13 +134,7 @@ class EurostatToolSet:
 
         async def eurostat_get_data(
             code: DatasetCode,
-            filters: Annotated[
-                dict[str, Annotated[list[str], Field(min_length=1, max_length=50)]],
-                Field(
-                    max_length=10,
-                    description="Dimension -> codes, e.g. {'geo': ['DE', 'FR'], 'unit': ['CP_EUR_HAB']}.",
-                ),
-            ],
+            filters: Filters,
             since: Period = None,
             until: Period = None,
             last_periods: Annotated[
