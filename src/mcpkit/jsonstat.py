@@ -10,6 +10,8 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from mcpkit.security import clean_text
+
 
 class Dimension(BaseModel):
     id: str
@@ -69,8 +71,10 @@ def decode(data: dict[str, Any]) -> Dataset:
         codes = _ordered_codes(category)
         if len(codes) != size:
             raise ValueError(f"Dimension {dim_id!r} has {len(codes)} codes but size {size}")
-        labels = {c: category.get("label", {}).get(c, c) for c in codes}
-        dimensions.append(Dimension(id=dim_id, label=raw.get("label", dim_id), codes=codes, labels=labels))
+        labels = {c: clean_text(category.get("label", {}).get(c, c), 200) for c in codes}
+        dimensions.append(
+            Dimension(id=dim_id, label=clean_text(raw.get("label", dim_id), 200), codes=codes, labels=labels)
+        )
 
     strides = [1] * len(sizes)
     for i in range(len(sizes) - 2, -1, -1):
@@ -86,11 +90,12 @@ def decode(data: dict[str, Any]) -> Dataset:
             coords[dim.id] = dim.codes[(flat // stride) % size]
         value = values[flat]
         status = raw_status if isinstance(raw_status, str) else statuses.get(flat)
+        status = clean_text(status, 20) or None
         observations.append(
             Observation(coords=coords, value=None if value is None else float(value), status=status)
         )
     return Dataset(
-        label=data.get("label", ""),
+        label=clean_text(data.get("label", ""), 300),
         updated=data.get("updated"),
         dimensions=dimensions,
         observations=observations,

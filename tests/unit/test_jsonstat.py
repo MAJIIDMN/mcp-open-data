@@ -70,3 +70,22 @@ def test_rejects_non_datasets_and_size_mismatch():
         decode({"class": "collection"})
     with pytest.raises(ValueError, match="size"):
         decode({**NAMA, "size": [1, 1, 1, 3, 4]})
+
+
+def test_upstream_labels_and_flags_are_cleaned():
+    data = {
+        "class": "dataset",
+        "label": "GDP <script>x</script>‮",
+        "id": ["geo"],
+        "size": [1],
+        "dimension": {
+            "geo": {"label": "Geo​", "category": {"index": {"DE": 0}, "label": {"DE": "<b>Germany</b>"}}}
+        },
+        "value": [1.0],
+        "status": {"0": "p\u0000"},
+    }
+    ds = decode(data)
+    assert ds.label == "GDP x"
+    assert ds.dimensions[0].label == "Geo"
+    assert ds.dimensions[0].labels == {"DE": "Germany"}
+    assert ds.observations[0].status == "p"
