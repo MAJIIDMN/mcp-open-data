@@ -27,9 +27,7 @@ Filters = Annotated[
         max_length=10, description="Dimension -> codes, e.g. {'geo': ['DE', 'FR'], 'unit': ['CP_EUR_HAB']}."
     ),
 ]
-Period = Annotated[
-    str | None, Field(max_length=10, description="Time period, e.g. '2015', '2020-Q1' or '2021-03'.")
-]
+Period = Annotated[str | int | None, Field(description="Time period, e.g. 2015, '2020-Q1' or '2021-03'.")]
 
 
 class DatasetSummary(BaseModel):
@@ -154,6 +152,8 @@ class EurostatToolSet:
                 )
             if last_periods and (since or until):
                 raise InputError("Use either last_periods or since/until, not both.")
+            # Models often send years as integers; Eurostat wants the period as text.
+            since, until = (None if p is None else str(p)[:10] for p in (since, until))
             ds = await es.dataset(code, filters, since=since, until=until, last_periods=last_periods)
             if ds.is_empty:
                 empty = ds.empty_dimensions()

@@ -38,6 +38,13 @@ async def test_get_data_returns_flat_rows_labels_and_flags(client):
     assert "Eurostat" in data["attribution"]
 
 
+async def test_get_data_accepts_years_as_integers(client):
+    as_int = await call(client, "eurostat_get_data", code="nama_10_pc", filters=NAMA, since=2022)
+    as_str = await call(client, "eurostat_get_data", code="nama_10_pc", filters=NAMA, since="2022")
+    assert not as_int.is_error
+    assert as_int.structured_content["rows"] == as_str.structured_content["rows"]
+
+
 @pytest.mark.parametrize(
     ("args", "expected"),
     [
