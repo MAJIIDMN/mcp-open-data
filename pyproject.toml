@@ -1,6 +1,6 @@
 [project]
 name = "mcp-open-data"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server for World Bank and Eurostat open data, built on the reusable mcpkit toolkit"
 readme = "README.md"
 license = "MIT"

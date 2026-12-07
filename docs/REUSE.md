@@ -25,7 +25,7 @@ package and loads through `plugins`.
 dependencies = ["mcp-open-data"]
 
 [tool.uv.sources]
-mcp-open-data = { git = "ssh://git@github.com/MAJIIDMN/mcp-open-data", tag = "v0.1.0" }
+mcp-open-data = { git = "ssh://git@github.com/MAJIIDMN/mcp-open-data", tag = "v0.2.0" }
 ```
 
 ## Adding pieces through the registries
