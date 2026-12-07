@@ -81,6 +81,12 @@ def build_server(
     )
     for toolset in toolsets:
         toolset.register(server, ctx)
+    if config.payments is not None:
+        try:
+            from mcpkit.payments.server import install_paywall
+        except ImportError as e:
+            raise ValueError("payments: needs the x402 extra; install mcp-open-data[payments].") from e
+        install_paywall(server, config.payments)
     return server, ctx
 
 

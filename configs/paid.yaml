@@ -1,0 +1,12 @@
+# Pay-per-call mode: data tools cost $0.001 in testnet USDC on Base Sepolia, discovery stays free.
+# Needs the payments extra and MCPKIT_PAY_TO (the address that receives payments).
+# Serve: mcp-open-data --transport http --config configs/paid.yaml
+extends: default.yaml
+payments:
+  network: eip155:84532
+  facilitator: https://x402.org/facilitator
+  receipts: runs/receipts.jsonl
+  prices:
+    wb_get_indicator_data: "$0.001"
+    wb_compare_countries: "$0.001"
+    eurostat_get_data: "$0.001"

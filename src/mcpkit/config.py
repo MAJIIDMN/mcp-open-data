@@ -15,6 +15,7 @@ from platformdirs import user_cache_dir
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from mcpkit.payments.config import PaymentsConfig
 from mcpkit.registry import Spec
 
 
@@ -25,6 +26,7 @@ class Environment(BaseSettings):
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = "qwen3:4b"
     llm_api_key: str = "local"
+    pay_to: str | None = None
 
 
 class HttpConfig(BaseModel):
@@ -57,6 +59,9 @@ class ServerConfig(BaseModel):
     http: HttpConfig = HttpConfig()
     output_token_budget: int = Field(6000, ge=200, description="Estimated tokens per tool result.")
     log_level: str = Field("WARNING", description="Server log level; logs go to stderr.")
+    payments: PaymentsConfig | None = Field(
+        None, description="Charge for listed tools with x402; needs the `payments` extra."
+    )
 
     @field_validator("plugins")
     @classmethod

@@ -1,0 +1,9 @@
+# Paid mode with recorded data and the offline facilitator: signatures are checked, nothing settles
+# on chain. Used by tests and `make demo-paid`.
+extends: paid.yaml
+http:
+  fixtures_dir: tests/fixtures
+payments:
+  facilitator: local
+  pay_to: "0x000000000000000000000000000000000000dEaD"
+  receipts: null
