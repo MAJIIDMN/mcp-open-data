@@ -180,11 +180,59 @@ make inspect      # MCP Inspector against the stdio server (needs Node.js)
 | `configs/default.yaml` | Toolsets, server instructions, output token budget |
 | `configs/offline.yaml` | Extends the default and replays `tests/fixtures` instead of calling the APIs |
 | `MCPKIT_CACHE_DIR` | HTTP cache location (default: the user cache dir) |
+| `configs/paid.yaml`, `configs/paid-offline.yaml` | Pay-per-call mode on Base Sepolia, and the same with recorded data and the offline facilitator |
+| `MCPKIT_PAY_TO`, `MCPKIT_WALLET_KEY` | Address that receives payments; testnet key that `mcpkit pay` pays from |
 | `MCPKIT_LLM_BASE_URL`, `MCPKIT_LLM_MODEL`, `MCPKIT_LLM_API_KEY` | OpenAI-compatible endpoint for the `openai_compat` agent: Ollama locally, or NVIDIA NIM with an `nvapi-` key |
 
 `uvx mcp-open-data` uses `default_config()` in `src/mcp_open_data/config.py`, which a test keeps
 equal to `configs/default.yaml`; pass `--config` to use a YAML file instead. Toolsets, agents and checkers are chosen by name in YAML (`{impl: worldbank}`), and `plugins:`
 imports project modules that register more of them.
+
+## Pay per call (x402)
+
+Paid mode charges AI agents per data call in testnet USDC with [x402](https://docs.x402.org), the
+protocol that revives HTTP 402. Discovery tools (`wb_search_indicators`, `wb_list_countries`,
+`eurostat_search_datasets`, `eurostat_describe_dataset`) stay free; `wb_get_indicator_data`,
+`wb_compare_countries` and `eurostat_get_data` cost $0.001 each ([`configs/paid.yaml`](configs/paid.yaml)).
+Base Sepolia testnet only.
+
+```bash
+uv sync --extra payments
+make demo-paid      # offline: recorded data, a throwaway key, signatures checked, nothing settles
+```
+
+The flow follows the x402 MCP transport. An unpaid call to a paid tool returns `isError` with the
+price as structured content. The client signs an EIP-3009 USDC authorization, sends it in the
+request's `_meta["x402/payment"]`, and the server verifies it with a facilitator, runs the tool, and
+settles only if the tool succeeded. The receipt comes back in `_meta["x402/payment-response"]`.
+Paid tools also advertise their price in `tools/list` under `_meta["x402/price"]`.
+
+`mcpkit.payments.wallet.Wallet` is the buying side for other agents: it pays only allow-listed
+payees, on allowed networks and assets, under per-call, total and daily caps that code enforces
+whatever the model asks for, and reserves spend under a lock so parallel agents cannot overspend.
+
+| Check (tests/integration/test_payments.py) | Result |
+|---|---|
+| Unpaid call to a paid tool | Payment requirements, no data |
+| Paid call | Data plus a settlement receipt |
+| Replayed payment (same signed authorization) | Rejected: `nonce_already_used` |
+| Tampered amount | Rejected, nothing settled |
+| Tool fails after a valid payment | Not settled, wallet not charged |
+| Price above the per-call cap, total or daily cap reached, unknown payee or network | Refused before signing |
+
+On testnet with real settlement:
+
+```bash
+# server: MCPKIT_PAY_TO=<your address> in .env
+make serve-paid
+# client: MCPKIT_WALLET_KEY=<testnet key funded at faucet.circle.com>
+uv run mcpkit pay wb_compare_countries --url http://127.0.0.1:8000/mcp \
+  -a '{"indicator_id": "NY.GDP.PCAP.CD", "countries": ["IDN", "VNM", "THA"], "year": 2020}'
+```
+
+The public facilitator at `x402.org/facilitator` pays the settlement gas, so neither wallet needs
+ETH. The `local` facilitator used in tests checks signature, payee, amount, validity window and
+nonce reuse, but not the payer's balance.
 
 ## Data
 
@@ -264,6 +312,7 @@ To add a data source, copy `src/mcp_open_data/toolsets/_template.py` and follow
 - [ ] Grow the eval set to 30 to 50 tasks; run a local model through Ollama
 - [ ] Compare granular and coarse tool designs on success rate
 - [ ] Publish to PyPI and list in the MCP Registry
+- [x] Pay-per-call mode with x402 (testnet USDC) and a capped buyer wallet
 - [ ] OAuth for remote mode; demo video
 
 ## Related projects

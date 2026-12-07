@@ -51,6 +51,7 @@ flowchart LR
 | `mcpkit.search` | BM25 keyword index for catalogues without a search endpoint |
 | `mcpkit.jsonstat` | JSON-stat 2.0 decoder |
 | `mcpkit.server` | `build_server(config)` and `run()` for stdio or Streamable HTTP |
+| `mcpkit.payments` | x402 paywall for priced tools, capped buyer wallet, offline facilitator (`payments` extra) |
 | `mcpkit.agents` | `ToolSession`, `scripted` agent, `openai_compat` agent |
 | `mcpkit.evals` | Checkers, harness, summary and report |
 | `mcp_open_data.providers` | API clients for World Bank and Eurostat |
@@ -79,3 +80,9 @@ flowchart LR
 - **Transport defaults.** stdio by default. HTTP binds to 127.0.0.1, where the SDK applies DNS
   rebinding protection; binding anywhere else requires an explicit `--allowed-host`. There is no
   auth yet, so HTTP mode is for local use.
+- **Payments wrap the server, not the tools.** `install_paywall` replaces `call_tool` and
+  `list_tools` on the built `MCPServer` and leaves toolsets unaware of prices, so any toolset can be
+  sold through config alone. Verification and settlement reuse x402's SDK-agnostic MCP wrapper
+  (`x402.mcp.server_async`); the x402 `mcp` extra itself pins `mcp<2`, so it is not installed.
+  Facilitator initialisation is lazy, because asking a hosted facilitator what it supports is a
+  network call. A tool that fails is never settled.
