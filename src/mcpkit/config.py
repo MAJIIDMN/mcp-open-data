@@ -12,7 +12,7 @@ from typing import Any
 
 import yaml
 from platformdirs import user_cache_dir
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from mcpkit.payments.config import PaymentsConfig
@@ -27,6 +27,7 @@ class Environment(BaseSettings):
     llm_model: str = "qwen3:4b"
     llm_api_key: str = "local"
     pay_to: str | None = None
+    wallet_key: SecretStr | None = None
 
 
 class HttpConfig(BaseModel):

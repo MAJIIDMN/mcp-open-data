@@ -101,6 +101,74 @@ def run_eval(
         raise typer.Exit(1)
 
 
+@app.command()
+def pay(
+    tool: Annotated[str, typer.Argument(help="Paid tool to call.")],
+    arguments: Annotated[str, typer.Option("--args", "-a", help="Tool arguments as JSON.")] = "{}",
+    url: Annotated[str | None, typer.Option(help="Streamable HTTP endpoint of a paid server.")] = None,
+    config: Annotated[
+        Path | None,
+        typer.Option("--config", "-c", exists=True, dir_okay=False, help="Serve in-process instead."),
+    ] = None,
+    payee: Annotated[str | None, typer.Option(help="Allowed payee; defaults to MCPKIT_PAY_TO.")] = None,
+    max_usd: Annotated[str, typer.Option(help="Per-call and total cap in USD.")] = "0.01",
+) -> None:
+    """Call TOOL and pay for it with a capped x402 wallet (key from MCPKIT_WALLET_KEY)."""
+    import json
+    from decimal import Decimal
+
+    from mcp import Client
+
+    from mcpkit.config import Environment
+    from mcpkit.payments import PAYMENT_RESPONSE_META_KEY
+    from mcpkit.payments.wallet import PaymentFailed, PaymentRefused, SpendPolicy, Wallet
+
+    if (url is None) == (config is None):
+        raise typer.BadParameter("Pass exactly one of --url or --config.")
+    env = Environment()
+    target = url
+    if config is not None:
+        from mcpkit.server import build_server
+
+        loaded = load_config(config)
+        payee = payee or (loaded.payments.pay_to if loaded.payments else None)
+        target, _ = build_server(loaded)
+    payee = payee or env.pay_to
+    if not payee:
+        raise typer.BadParameter("No payee: pass --payee or set MCPKIT_PAY_TO.")
+    key = env.wallet_key.get_secret_value() if env.wallet_key else None
+    if key is None:
+        if url is not None:
+            raise typer.BadParameter("Set MCPKIT_WALLET_KEY to a funded testnet key to pay a remote server.")
+        from eth_account import Account
+
+        key = Account.create().key.hex()  # offline facilitator: an unfunded throwaway key is enough
+    cap = Decimal(max_usd)
+    wallet = Wallet(key, SpendPolicy(payees=[payee], max_per_call_usd=cap, max_total_usd=cap))
+
+    async def main() -> int:
+        async with Client(target) as client:
+
+            async def call(name: str, args: dict, meta: dict | None):
+                return await client.call_tool(name, args, meta=meta)
+
+            try:
+                result = await wallet.call_tool(call, tool, json.loads(arguments))
+            except (PaymentRefused, PaymentFailed) as e:
+                typer.echo(f"Not paid: {e}", err=True)
+                return 1
+        typer.echo(json.dumps(result.structured_content, indent=2)[:4000])
+        receipt = (result.meta or {}).get(PAYMENT_RESPONSE_META_KEY)
+        if receipt:
+            typer.echo(f"\npaid ${wallet.spent_usd} from {wallet.address}, tx {receipt.get('transaction')}")
+            if receipt.get("network") == "eip155:84532" and config is None:
+                typer.echo(f"https://sepolia.basescan.org/tx/{receipt.get('transaction')}")
+        return 1 if result.is_error else 0
+
+    if anyio.run(main):
+        raise typer.Exit(1)
+
+
 @app.command("cache-clear")
 def cache_clear(config: ConfigOpt) -> None:
     """Delete the HTTP cache used by CONFIG."""

@@ -6,7 +6,7 @@ OFFLINE ?= configs/offline.yaml
 TASKS ?= evals/tasks.yaml
 AGENT ?= scripted
 
-.PHONY: help setup lint format test test-live data eval serve inspect tools
+.PHONY: help setup lint format test test-live data eval serve serve-paid demo-paid inspect tools
 
 help:             ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
@@ -36,6 +36,13 @@ eval:             ## run TASKS with AGENT against the offline config, write runs
 
 tools:            ## print the tools CONFIG exposes
 	$(RUN) mcpkit tools -c $(CONFIG)
+
+demo-paid:        ## pay for one tool call offline (recorded data, signatures checked, nothing settles)
+	$(RUN) mcpkit pay wb_compare_countries -c configs/paid-offline.yaml \
+	  -a '{"indicator_id": "NY.GDP.PCAP.CD", "countries": ["IDN", "VNM", "THA"], "year": 2020}'
+
+serve-paid:       ## paid streamable HTTP on :8000/mcp, settles testnet USDC (needs MCPKIT_PAY_TO)
+	$(RUN) mcp-open-data --transport http --config configs/paid.yaml
 
 serve:            ## streamable HTTP on http://127.0.0.1:8000/mcp
 	$(RUN) mcp-open-data --transport http

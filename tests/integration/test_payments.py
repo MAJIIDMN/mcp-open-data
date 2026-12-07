@@ -1,5 +1,6 @@
 """x402 pay-per-call: the paywall on the server and the capped wallet on the client, end to end."""
 
+import json
 from decimal import Decimal
 from pathlib import Path
 
@@ -182,3 +183,18 @@ def test_config_rejects_prices_for_unknown_tools():
 def test_paid_offline_config_builds_with_the_local_facilitator():
     server, _ = build_server(load_config(PAID))
     assert server is not None
+
+
+def test_pay_command_pays_offline_and_refuses_above_the_cap(monkeypatch):
+    from typer.testing import CliRunner
+
+    from mcpkit.cli import app
+
+    monkeypatch.delenv("MCPKIT_WALLET_KEY", raising=False)
+    runner = CliRunner(env={"FORCE_COLOR": None, "GITHUB_ACTIONS": None, "NO_COLOR": "1", "COLUMNS": "200"})
+    args = ["pay", COMPARE[0], "-c", str(PAID), "-a", json.dumps(COMPARE[1])]
+    paid = runner.invoke(app, args)
+    refused = runner.invoke(app, [*args, "--max-usd", "0.0001"])
+    assert paid.exit_code == 0, paid.output
+    assert "paid $0.001" in paid.output and "Thailand" in paid.output
+    assert refused.exit_code == 1 and "per-call cap" in refused.output
