@@ -1,9 +1,7 @@
 # Architecture
 
-`mcp-open-data` is two packages in one distribution:
-
-- `mcpkit`: generic pieces for any MCP server that wraps HTTP APIs, plus an agent eval harness.
-- `mcp_open_data`: the World Bank and Eurostat toolsets built on it.
+`mcp-open-data` is one package, `mcp_open_data` (the World Bank and Eurostat toolsets), built on
+[mcpkit](https://github.com/MAJIIDMN/mcpkit), the reusable toolkit it depends on at a tagged release.
 
 ```mermaid
 flowchart LR
@@ -38,7 +36,7 @@ flowchart LR
 5. The toolset shapes the answer: concise rows, a `page` envelope with `next_offset`, and a token
    budget (6,000 estimated tokens per call by default) with a note when it truncates.
 
-## Modules
+## mcpkit modules used here
 
 | Module | Responsibility |
 |---|---|

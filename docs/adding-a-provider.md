@@ -3,7 +3,7 @@
 A source is one file in `src/mcp_open_data/toolsets/` (plus an optional provider module when the
 parsing is large). Budget about an hour for a keyless JSON API.
 
-1. Copy `src/mcp_open_data/toolsets/_template.py` to `<source>.py`. Set `HOST`, `BASE`, `LICENSE`
+1. Copy mcpkit's [`templates/toolset.py`](https://github.com/MAJIIDMN/mcpkit/blob/main/templates/toolset.py) to `src/mcp_open_data/toolsets/<source>.py`. Set `HOST`, `BASE`, `LICENSE`
    and `ATTRIBUTION`, and rename the toolset, its registry name and its tools. Prefix every tool
    with the source name (`noaa_`, `owid_`) so a client with many servers can tell them apart.
 2. Design two to four tools around questions people ask, not one per endpoint. Each tool:

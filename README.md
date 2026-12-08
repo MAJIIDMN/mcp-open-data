@@ -9,10 +9,10 @@
 > Give Claude, Cursor or any MCP client direct access to World Bank and Eurostat data: search
 > indicators, fetch values by country, and compare countries in one call.
 
-The repository also ships `mcpkit`, the generic half: an HTTP client with caching, retries and
-rate limits, response shaping for small tool outputs, an MCP server builder driven by YAML, and an
-eval harness that runs agents against the server. Other agent projects reuse it
-([docs/REUSE.md](docs/REUSE.md)).
+It is built on [mcpkit](https://github.com/MAJIIDMN/mcpkit), a separate reusable toolkit (HTTP
+client with caching, retries and rate limits, response shaping, a YAML-driven server builder, x402
+pay-per-call and an eval harness). This repository holds only the open-data part: the World Bank
+and Eurostat toolsets, their configs, recorded fixtures and evals.
 
 ## Demo
 
@@ -268,13 +268,12 @@ Expected answers in `evals/tasks.yaml` were read from the recorded API responses
 ## Repo structure
 
 ```text
-src/mcpkit/            generic: registry, config, http, shape, search, jsonstat, server, agents, evals, cli
 src/mcp_open_data/     World Bank and Eurostat providers and toolsets, packaged config, mcp-open-data CLI
 configs/               default.yaml (live), offline.yaml (replay)
 evals/tasks.yaml       12 tasks with plans for the scripted agent
 scripts/               record_fixtures.py (make data)
 tests/                 unit/, integration/, fixtures/ (recorded responses)
-docs/                  architecture, reuse guide, adding a data source
+docs/                  architecture, adding a data source
 ```
 
 ## Development
@@ -284,7 +283,7 @@ uv run pre-commit install
 make format lint test eval
 ```
 
-To add a data source, copy `src/mcp_open_data/toolsets/_template.py` and follow
+To add a data source, copy mcpkit's [`templates/toolset.py`](https://github.com/MAJIIDMN/mcpkit/blob/main/templates/toolset.py) and follow
 [docs/adding-a-provider.md](docs/adding-a-provider.md). Contribution rules are in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
