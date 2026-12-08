@@ -15,7 +15,6 @@ from pathlib import Path
 import anyio
 import httpx2
 from mcp import Client
-
 from mcpkit.agents.base import ToolSession
 from mcpkit.agents.scripted import ScriptedAgent
 from mcpkit.config import load_config

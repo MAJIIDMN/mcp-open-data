@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 from mcp import Client, StdioServerParameters
+from mcpkit.cli import app
+from mcpkit.config import load_config
 from typer.testing import CliRunner
 
 from mcp_open_data.config import default_config
-from mcpkit.cli import app
-from mcpkit.config import load_config
 
 ROOT = Path(__file__).resolve().parents[2]
 OFFLINE = ROOT / "configs" / "offline.yaml"

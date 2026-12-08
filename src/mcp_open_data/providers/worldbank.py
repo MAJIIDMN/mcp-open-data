@@ -5,12 +5,11 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from pydantic import BaseModel
-
 from mcpkit.errors import InputError, UpstreamError
 from mcpkit.http import DAY, HttpClient
 from mcpkit.search import Hit, KeywordIndex
 from mcpkit.security import check_code, clean_text
+from pydantic import BaseModel
 
 BASE = "https://api.worldbank.org/v2"
 HOST = "api.worldbank.org"

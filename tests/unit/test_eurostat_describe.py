@@ -3,10 +3,10 @@
 import httpx2
 import pytest
 from mcp import Client
-
-import mcp_open_data.toolsets  # noqa: F401
 from mcpkit.config import HttpConfig, ServerConfig
 from mcpkit.server import build_server
+
+import mcp_open_data.toolsets  # noqa: F401
 
 pytestmark = pytest.mark.anyio
 

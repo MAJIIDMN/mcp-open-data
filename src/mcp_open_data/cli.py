@@ -6,10 +6,10 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-
-from mcp_open_data.config import default_config
 from mcpkit.cli import serve_config
 from mcpkit.config import load_config
+
+from mcp_open_data.config import default_config
 
 app = typer.Typer(add_completion=False)
 

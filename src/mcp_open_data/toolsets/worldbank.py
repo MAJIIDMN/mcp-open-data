@@ -6,14 +6,14 @@ import json
 from typing import Annotated
 
 from mcp.server import MCPServer
-from pydantic import BaseModel, Field
-
-from mcp_open_data.providers.worldbank import ATTRIBUTION, HOST, LICENSE, Country, WorldBank
 from mcpkit.errors import InputError
 from mcpkit.registry import TOOLSETS
 from mcpkit.security import clean_text
 from mcpkit.server import READ_ONLY, ToolContext
 from mcpkit.shape import PageInfo, ResponseFormat, paginate
+from pydantic import BaseModel, Field
+
+from mcp_open_data.providers.worldbank import ATTRIBUTION, HOST, LICENSE, Country, WorldBank
 
 IndicatorId = Annotated[
     str,

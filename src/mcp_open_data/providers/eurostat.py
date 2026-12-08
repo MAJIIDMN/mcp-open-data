@@ -7,13 +7,12 @@ import io
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
-from pydantic import BaseModel
-
 from mcpkit.errors import InputError, UpstreamError
 from mcpkit.http import DAY, HttpClient
 from mcpkit.jsonstat import Dataset, decode
 from mcpkit.search import Hit, KeywordIndex
 from mcpkit.security import check_code, clean_text
+from pydantic import BaseModel
 
 HOST = "ec.europa.eu"
 BASE = "https://ec.europa.eu/eurostat/api/dissemination"

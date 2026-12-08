@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Annotated
 
 from mcp.server import MCPServer
-from pydantic import BaseModel, Field
-
-from mcp_open_data.providers.eurostat import ATTRIBUTION, HOST, LICENSE, Eurostat
 from mcpkit.errors import InputError
 from mcpkit.registry import TOOLSETS, NoParams
 from mcpkit.server import READ_ONLY, ToolContext
 from mcpkit.shape import PageInfo, paginate
+from pydantic import BaseModel, Field
+
+from mcp_open_data.providers.eurostat import ATTRIBUTION, HOST, LICENSE, Eurostat
 
 DatasetCode = Annotated[
     str,

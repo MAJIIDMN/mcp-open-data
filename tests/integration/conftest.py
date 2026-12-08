@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pytest
 from mcp import Client
-
 from mcpkit.config import load_config
 from mcpkit.server import build_server
 

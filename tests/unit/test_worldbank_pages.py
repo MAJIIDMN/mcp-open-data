@@ -2,11 +2,11 @@
 
 import httpx2
 import pytest
-
-from mcp_open_data.providers.worldbank import WorldBank
 from mcpkit.config import HttpConfig
 from mcpkit.errors import InputError
 from mcpkit.http import HttpClient
+
+from mcp_open_data.providers.worldbank import WorldBank
 
 pytestmark = pytest.mark.anyio
 

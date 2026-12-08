@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-
 from mcpkit.config import load_config
 from mcpkit.evals.harness import load_tasks, run_tasks, summarise, write_run
 from mcpkit.registry import AGENTS

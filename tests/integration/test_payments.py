@@ -10,13 +10,13 @@ pytest.importorskip("x402")
 
 from eth_account import Account
 from mcp import Client
-
 from mcpkit.config import load_config
-from mcpkit.payments import PAYMENT_META_KEY, PAYMENT_RESPONSE_META_KEY, PRICE_META_KEY
 from mcpkit.payments.local import LocalFacilitator
 from mcpkit.payments.server import install_paywall
 from mcpkit.payments.wallet import PaymentFailed, PaymentRefused, SpendPolicy, Wallet
 from mcpkit.server import build_server
+
+from mcpkit.payments import PAYMENT_META_KEY, PAYMENT_RESPONSE_META_KEY, PRICE_META_KEY
 
 ROOT = Path(__file__).resolve().parents[2]
 PAID = ROOT / "configs" / "paid-offline.yaml"
@@ -186,9 +186,8 @@ def test_paid_offline_config_builds_with_the_local_facilitator():
 
 
 def test_pay_command_pays_offline_and_refuses_above_the_cap(monkeypatch):
-    from typer.testing import CliRunner
-
     from mcpkit.cli import app
+    from typer.testing import CliRunner
 
     monkeypatch.delenv("MCPKIT_WALLET_KEY", raising=False)
     runner = CliRunner(env={"FORCE_COLOR": None, "GITHUB_ACTIONS": None, "NO_COLOR": "1", "COLUMNS": "200"})
