@@ -1,5 +1,6 @@
-import mcp_open_data
 import mcpkit
+
+import mcp_open_data
 
 
 def test_versions_match_pyproject():
